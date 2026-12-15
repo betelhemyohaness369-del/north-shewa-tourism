@@ -1,0 +1,1122 @@
+/* ==========================================================================
+   North Shewa Visitor & Heritage Guide - External Stylesheet
+   Demonstrates CSS custom properties, box model, selectors, typography,
+   Flexbox, CSS Grid & Subgrid, Container Queries, and responsive design.
+   ========================================================================== */
+
+/* 1. Design Tokens & Base Reset
+   -------------------------------------------------------------------------- */
+:root {
+  --color-bg-page: #f6f4ef;
+  --color-bg-surface: #ffffff;
+  --color-bg-subtle: #ebe6dc;
+  --color-bg-hero: #182c23;
+
+  --color-text-primary: #1b201d;
+  --color-text-secondary: #444f48;
+  --color-text-inverse: #f9f8f4;
+
+  --color-primary: #1f4a38;
+  --color-primary-hover: #163729;
+  --color-accent: #8f4222;
+  --color-accent-soft: #f5eae4;
+
+  --color-border: #d5cec0;
+  --color-border-strong: #6b726c;
+  --color-error: #b3261e;
+  --color-error-bg: #fceceb;
+  --color-success: #1b5e3a;
+  --color-success-bg: #eaf4ee;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+
+  --container-max: 72rem;
+  --shadow-sm: 0 1px 3px rgb(27 32 29 / 0.08);
+  --shadow-md: 0 8px 24px rgb(27 32 29 / 0.12);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg-page);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  text-align: start;
+  overflow-wrap: break-word;
+}
+
+img,
+svg {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+/* 2. Typography & Readability
+   -------------------------------------------------------------------------- */
+h1,
+h2,
+h3,
+h4 {
+  margin-block: 0 var(--space-sm);
+  color: var(--color-text-primary);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(1.85rem, 1.35rem + 2.1vw, 3rem);
+}
+
+h2 {
+  font-size: clamp(1.45rem, 1.15rem + 1.2vw, 2.15rem);
+}
+
+h3 {
+  font-size: clamp(1.15rem, 1.02rem + 0.5vw, 1.4rem);
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+p {
+  margin-block: 0 var(--space-md);
+  max-inline-size: 65ch;
+}
+
+a {
+  color: var(--color-primary);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--color-primary-hover);
+}
+
+/* High-contrast keyboard focus ring across all interactive elements */
+:where(a:any-link, button, input, select, textarea, summary, [tabindex="0"]):focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Accessible visually hidden utility & skip link */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+/* 3. Layout Containers & Shared Section Spacing
+   -------------------------------------------------------------------------- */
+.container {
+  inline-size: min(100% - 2rem, var(--container-max));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--space-xl);
+}
+
+.section--subtle {
+  background-color: var(--color-bg-subtle);
+  border-block: 1px solid var(--color-border);
+}
+
+.section-header {
+  margin-block-end: var(--space-lg);
+}
+
+.section-eyebrow {
+  margin-block: 0 var(--space-xs);
+  color: var(--color-accent);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* 4. Responsive Site Header & Navigation (Single Semantic Nav + Popover)
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 50;
+  background-color: var(--color-bg-surface);
+  border-block-end: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.site-header.is-measuring * {
+  transition: none !important;
+}
+
+.header-inner {
+  inline-size: min(100% - 2rem, var(--container-max));
+  margin-inline: auto;
+  min-block-size: 4.5rem;
+  padding-block: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+/* Keep natural width measurable when computing wide vs collapsed layout */
+.header-inner > * {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.site-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--color-text-primary);
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-logo:hover {
+  color: var(--color-primary);
+}
+
+.brand-mark {
+  flex-shrink: 0;
+}
+
+.menu-button {
+  anchor-name: --menu-button;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: 44px;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.menu-button:hover {
+  background-color: var(--color-bg-subtle);
+}
+
+.site-menu {
+  position: fixed;
+  inset: auto;
+  /* Absolute offset fallback before CSS Anchor Positioning */
+  inset-block-start: 4.5rem;
+  inset-block-start: anchor(--menu-button bottom);
+  inset-inline-end: 1rem;
+  inline-size: min(80dvw, 20rem);
+  max-inline-size: calc(100dvw - 2rem);
+  block-size: fit-content;
+  max-block-size: calc(100dvh - 6rem);
+  margin-block-start: 0.5rem;
+  padding: var(--space-sm);
+  overflow: auto;
+  list-style: none;
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+@supports not selector(:popover-open) {
+  .site-menu[popover]:not(.\:popover-open) {
+    display: none;
+  }
+
+  .site-menu[popover].\:popover-open {
+    display: block;
+  }
+}
+
+.site-menu a {
+  display: block;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-primary);
+  font-weight: 600;
+  text-decoration: none;
+  border-inline-start: 3px solid transparent;
+}
+
+.site-menu a:hover {
+  background-color: var(--color-bg-subtle);
+  color: var(--color-primary);
+}
+
+/* Non-color indicator + contrast for current page (WCAG 1.4.1) */
+.site-menu a[aria-current="page"] {
+  background-color: var(--color-accent-soft);
+  color: var(--color-primary-hover);
+  border-inline-start-color: var(--color-accent);
+  font-weight: 700;
+}
+
+.site-header.is-wide .menu-button {
+  display: none;
+}
+
+.site-header.is-wide .site-menu {
+  position: static;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  inline-size: auto;
+  max-inline-size: none;
+  block-size: auto;
+  max-block-size: none;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.site-header.is-wide .site-menu::backdrop {
+  display: none;
+}
+
+.site-header.is-wide .site-menu a {
+  padding: 0.55rem 0.85rem;
+  border-inline-start: 0;
+  border-block-end: 3px solid transparent;
+}
+
+.site-header.is-wide .site-menu a[aria-current="page"] {
+  background-color: transparent;
+  border-block-end-color: var(--color-accent);
+}
+
+@media (forced-colors: active) {
+  .site-menu a[aria-current="page"] {
+    outline: 2px solid Highlight;
+  }
+}
+
+/* 5. Buttons & Links
+   -------------------------------------------------------------------------- */
+.button,
+button.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-block-size: 44px;
+  padding: 0.65rem 1.2rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.button--primary {
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+.button--primary:hover {
+  background-color: var(--color-primary-hover);
+  color: var(--color-text-inverse);
+}
+
+.button--secondary {
+  background-color: var(--color-bg-surface);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.button--secondary:hover {
+  background-color: var(--color-bg-subtle);
+}
+
+.button--accent {
+  background-color: var(--color-accent);
+  color: var(--color-text-inverse);
+}
+
+.button--accent:hover {
+  background-color: #743318;
+  color: var(--color-text-inverse);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  button.button {
+    transition: none;
+  }
+}
+
+/* 6. Hero & Page Banner Sections
+   -------------------------------------------------------------------------- */
+.hero {
+  background-color: var(--color-bg-hero);
+  color: var(--color-text-inverse);
+  padding-block: var(--space-xl);
+}
+
+.hero-grid {
+  display: grid;
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+@media (min-width: 56rem) {
+  .hero-grid {
+    grid-template-columns: 1.05fr 1fr;
+  }
+}
+
+.hero h1 {
+  color: var(--color-text-inverse);
+  margin-block-end: var(--space-md);
+}
+
+.hero .section-eyebrow {
+  color: #e4b49f;
+}
+
+.hero p {
+  color: #e4eae6;
+  font-size: 1.08rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-block-start: var(--space-lg);
+}
+
+.hero-figure {
+  margin: 0;
+}
+
+.hero-figure img {
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  border: 1px solid rgb(255 255 255 / 0.16);
+}
+
+.hero-figure figcaption {
+  margin-block-start: var(--space-sm);
+  color: #cfd8d2;
+  font-size: 0.875rem;
+}
+
+.page-banner {
+  background-color: var(--color-bg-hero);
+  color: var(--color-text-inverse);
+  padding-block: var(--space-xl);
+}
+
+.page-banner h1 {
+  color: var(--color-text-inverse);
+}
+
+.page-banner p {
+  color: #e2e8e4;
+  margin-block-end: 0;
+}
+
+.page-banner .section-eyebrow {
+  color: #e4b49f;
+}
+
+/* 7. Fact Strip & Info Panels
+   -------------------------------------------------------------------------- */
+.stats-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stat-item {
+  padding: var(--space-md);
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.stat-label {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.stat-value {
+  display: block;
+  margin-block-start: 0.2rem;
+  color: var(--color-primary);
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+/* 8. Cards, CSS Grid & Subgrid Alignment
+   -------------------------------------------------------------------------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: var(--space-lg);
+}
+
+/* Minimal semantic card structure: direct children map cleanly to rows */
+.card {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  container-type: inline-size;
+}
+
+.card > img {
+  inline-size: calc(100% + 2 * var(--space-lg));
+  max-inline-size: none;
+  margin-inline: calc(-1 * var(--space-lg));
+  margin-block-start: calc(-1 * var(--space-lg));
+  margin-block-end: var(--space-sm);
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-start-start-radius: var(--radius-md);
+  border-start-end-radius: var(--radius-md);
+}
+
+.card h2,
+.card h3 {
+  margin-block: 0;
+}
+
+.card p {
+  margin-block: 0;
+  color: var(--color-text-secondary);
+}
+
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.75rem;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.card > footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-block-start: var(--space-sm);
+  padding-block-start: var(--space-sm);
+  border-block-start: 1px solid var(--color-border);
+}
+
+@supports (grid-template-rows: subgrid) {
+  .card-grid--aligned {
+    grid-auto-rows: auto;
+  }
+}
+
+/* Feature row card adapts layout when its own container is wide */
+.feature-card {
+  display: grid;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  container-type: inline-size;
+}
+
+.feature-card:has(> img) > img {
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+@container (inline-size > 34rem) {
+  .feature-card:has(> img) {
+    grid-template-columns: 15rem 1fr;
+    align-items: center;
+  }
+}
+
+/* 9. Search, Filter Controls & Dialog Details
+   -------------------------------------------------------------------------- */
+.filter-panel {
+  padding: var(--space-lg);
+  margin-block-end: var(--space-lg);
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.filter-controls {
+  display: grid;
+  gap: var(--space-md);
+}
+
+@media (min-width: 48rem) {
+  .filter-controls {
+    grid-template-columns: 1.5fr 1fr;
+    align-items: end;
+  }
+}
+
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  flex-wrap: balance;
+  gap: var(--space-sm);
+  margin-block-start: var(--space-md);
+}
+
+.filter-btn {
+  min-block-size: 44px;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-btn:hover {
+  background-color: var(--color-bg-subtle);
+}
+
+.filter-btn[aria-pressed="true"] {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+.results-summary {
+  margin-block: 0 var(--space-md);
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+.empty-state {
+  padding: var(--space-xl);
+  background-color: var(--color-bg-surface);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.empty-state p {
+  margin-inline: auto;
+}
+
+dialog.site-dialog {
+  inline-size: min(92dvw, 40rem);
+  max-block-size: 88dvh;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  box-shadow: var(--shadow-md);
+}
+
+dialog.site-dialog::backdrop {
+  background-color: rgb(16 24 20 / 0.65);
+}
+
+.dialog-body {
+  padding: var(--space-lg);
+}
+
+.dialog-body img {
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  margin-block-end: var(--space-md);
+}
+
+.dialog-header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-block-end: var(--space-md);
+}
+
+/* 10. Tabbed Interface (Seasonal Visitor Advice)
+   -------------------------------------------------------------------------- */
+.tabs {
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+}
+
+.tablist {
+  display: flex;
+  overflow-x: auto;
+  gap: var(--space-xs);
+  border-block-end: 1px solid var(--color-border);
+  margin-block-end: var(--space-md);
+  padding-block-end: 2px;
+}
+
+.tablist [role="tab"] {
+  position: relative;
+  flex: none;
+  min-block-size: 44px;
+  padding: 0.6rem 1rem;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tablist [role="tab"]:hover {
+  color: var(--color-text-primary);
+}
+
+.tablist [role="tab"][aria-selected="true"] {
+  color: var(--color-primary);
+}
+
+.tablist [role="tab"][aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 3px solid var(--color-accent);
+}
+
+.tab-panel-inner {
+  padding-block: var(--space-xs);
+}
+
+/* 11. Responsive Data Tables (@container stacked layout)
+   -------------------------------------------------------------------------- */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  container-type: inline-size;
+}
+
+table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: start;
+}
+
+caption {
+  padding: var(--space-md) var(--space-lg);
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-align: start;
+  background-color: var(--color-bg-subtle);
+  border-block-end: 1px solid var(--color-border);
+}
+
+th,
+td {
+  padding: 0.85rem var(--space-lg);
+  border-block-end: 1px solid var(--color-border);
+  vertical-align: top;
+}
+
+thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  background-color: var(--color-bg-surface);
+  font-weight: 700;
+}
+
+tbody tr:last-child th,
+tbody tr:last-child td {
+  border-block-end: 0;
+}
+
+@container (width < 600px) {
+  .table-wrapper--responsive table,
+  .table-wrapper--responsive thead,
+  .table-wrapper--responsive tbody,
+  .table-wrapper--responsive tr,
+  .table-wrapper--responsive th,
+  .table-wrapper--responsive td {
+    display: block;
+  }
+
+  .table-wrapper--responsive thead {
+    display: none;
+  }
+
+  .table-wrapper--responsive tbody tr {
+    margin: var(--space-sm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+
+  .table-wrapper--responsive tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background-color: var(--color-bg-subtle);
+  }
+
+  .table-wrapper--responsive td {
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  .table-wrapper--responsive td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-weight: 700;
+    color: var(--color-text-primary);
+  }
+}
+
+/* 12. Forms, Planner Grid & Accessible Validation
+   -------------------------------------------------------------------------- */
+.planner-layout {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+@media (min-width: 58rem) {
+  .planner-layout {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.panel-card {
+  padding: var(--space-lg);
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.3rem;
+  margin-block-end: var(--space-lg);
+}
+
+label,
+legend {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.hint {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="number"],
+input[type="search"],
+select,
+textarea {
+  inline-size: 100%;
+  min-block-size: 48px;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  font: inherit;
+  font-size: max(1rem, 1em);
+}
+
+textarea {
+  min-block-size: 7rem;
+  resize: vertical;
+}
+
+@media (pointer: coarse) {
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="date"],
+  input[type="number"],
+  input[type="search"],
+  select {
+    min-block-size: 52px;
+  }
+}
+
+fieldset {
+  margin: 0 0 var(--space-lg);
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.checkbox-row,
+.radio-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-block-size: 44px;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  accent-color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.error-msg {
+  display: none;
+  color: var(--color-error);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+:is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) {
+  border-color: var(--color-error);
+  background-color: var(--color-error-bg);
+}
+
+:is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) + .error-msg {
+  display: block;
+}
+
+:is(input, select, textarea):is(:user-valid, .user-valid-fallback) {
+  border-color: var(--color-success);
+}
+
+.status-box {
+  margin-block-start: var(--space-md);
+  padding: var(--space-md);
+  border-radius: var(--radius-sm);
+  border-inline-start: 4px solid var(--color-primary);
+  background-color: var(--color-bg-subtle);
+}
+
+.status-box--success {
+  border-inline-start-color: var(--color-success);
+  background-color: var(--color-success-bg);
+}
+
+.status-box--error {
+  border-inline-start-color: var(--color-error);
+  background-color: var(--color-error-bg);
+}
+
+.budget-summary {
+  margin-block-start: var(--space-lg);
+  padding: var(--space-md);
+  background-color: var(--color-bg-page);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.budget-total {
+  margin-block: 0 var(--space-sm);
+  color: var(--color-primary);
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.budget-breakdown {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+
+/* 13. About & Documentation Blocks
+   -------------------------------------------------------------------------- */
+.two-col {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+@media (min-width: 52rem) {
+  .two-col {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.definition-list {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0;
+}
+
+.definition-list dt {
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.definition-list dd {
+  margin-inline-start: 0;
+  margin-block-end: var(--space-sm);
+  color: var(--color-text-secondary);
+}
+
+/* 14. Site Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background-color: var(--color-bg-hero);
+  color: var(--color-text-inverse);
+  padding-block: var(--space-xl);
+  margin-block-start: var(--space-xl);
+}
+
+.footer-grid {
+  display: grid;
+  gap: var(--space-lg);
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+}
+
+.site-footer h2,
+.site-footer h3 {
+  color: var(--color-text-inverse);
+  font-size: 1.1rem;
+}
+
+.site-footer p,
+.site-footer li {
+  color: #d6dfd9;
+  font-size: 0.92rem;
+}
+
+.site-footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.site-footer li + li {
+  margin-block-start: 0.4rem;
+}
+
+.site-footer a {
+  color: #f3e4dc;
+}
+
+.site-footer a:hover {
+  color: #ffffff;
+}
+
+.footer-bottom {
+  margin-block-start: var(--space-lg);
+  padding-block-start: var(--space-md);
+  border-block-start: 1px solid rgb(255 255 255 / 0.16);
+  font-size: 0.875rem;
+  color: #cfd8d2;
+}
