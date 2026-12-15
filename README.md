@@ -17,6 +17,12 @@ Course mini-project for **Internet and Web Programming I**, Department of Inform
 3. `plan-visit.html` — Seasonal travel guide, visitor comparison table, ETB trip cost estimator, and validated inquiry form (`feature/visit-planner-and-form`).
 4. `about.html` — Problem statement, intended users, group work distribution, accessibility notes, and source citations (`feature/about-and-credits`).
 
+## Documentation
+
+- [Project Report](docs/PROJECT_REPORT.md)
+- [Testing and Quality Checklist](docs/TESTING_CHECKLIST.md)
+- [Git and GitHub Workflow](docs/GIT_WORKFLOW.md)
+
 ## Local Preview
 
 Open `index.html` directly in a web browser, or run a lightweight local static server from the project root:
