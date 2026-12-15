@@ -1037,6 +1037,10 @@ input[type="radio"] {
   background-color: var(--color-error-bg);
 }
 
+.status-box p {
+  margin-block: 0.35rem 0;
+}
+
 .budget-summary {
   margin-block-start: var(--space-lg);
   padding: var(--space-md);

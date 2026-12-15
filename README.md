@@ -14,7 +14,7 @@ Course mini-project for **Internet and Web Programming I**, Department of Inform
 
 1. `index.html` — Regional overview, featured highland landmarks, and quick navigation.
 2. `destinations.html` — Searchable and filterable catalog of North Shewa heritage, nature, and craft sites.
-3. `plan-visit.html` — Seasonal travel guide, visitor comparison table, ETB trip cost estimator, and validated inquiry form.
+3. `plan-visit.html` — Seasonal travel guide, visitor comparison table, ETB trip cost estimator, and validated inquiry form (Implemented on `feature/visit-planner-and-form`).
 4. `about.html` — Problem statement, intended users, group work distribution, accessibility notes, and source citations.
 
 ## Local Preview
