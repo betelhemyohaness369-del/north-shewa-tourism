@@ -1,0 +1,28 @@
+# North Shewa Visitor and Heritage Guide
+
+Course mini-project for **Internet and Web Programming I**, Department of Information System, College of Computing, Debre Birhan University.
+
+## Project Overview
+
+- **Project Title:** North Shewa Visitor and Heritage Guide
+- **Course:** Internet and Web Programming I
+- **Instructor:** Abay. S
+- **Group Size:** 5 (Member 1 to Member 5)
+- **Technologies:** Semantic HTML5, External CSS3, Vanilla JavaScript (ES6+)
+
+## Planned Site Structure
+
+1. `index.html` — Regional overview, featured highland landmarks, and quick navigation.
+2. `destinations.html` — Searchable and filterable catalog of North Shewa heritage, nature, and craft sites.
+3. `plan-visit.html` — Seasonal travel guide, visitor comparison table, ETB trip cost estimator, and validated inquiry form.
+4. `about.html` — Problem statement, intended users, group work distribution, accessibility notes, and source citations.
+
+## Local Preview
+
+Open `index.html` directly in a web browser, or run a lightweight local static server from the project root:
+
+```sh
+python -m http.server 8000
+```
+
+Then visit `http://localhost:8000`.

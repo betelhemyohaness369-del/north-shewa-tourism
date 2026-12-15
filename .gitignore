@@ -1,0 +1,12 @@
+# Operating system and editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/
+
+# Temporary local server or archive artifacts
+*.zip
+*.tmp
+node_modules/
