@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Destinations | North Shewa Visitor &amp; Heritage Guide</title>
+  <meta name="description" content="Searchable directory of heritage landmarks, highland trails, conservation areas, and local crafts in Debre Birhan and North Shewa.">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/navigation.js" defer></script>
+  <script src="js/destinations.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html">
+        <svg class="brand-mark" aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="4" fill="#1F4A38"/>
+          <path d="M4 21L10.5 11L15 17L19 12.5L24 21H4Z" fill="#F6F4EF"/>
+          <circle cx="20.5" cy="8.5" r="2.2" fill="#E4B49F"/>
+        </svg>
+        <span>North Shewa Guide</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+          aria-expanded="false"
+        >
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="6" x2="20" y2="6"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="18" x2="20" y2="18"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="destinations.html" aria-current="page">Destinations</a></li>
+          <li><a href="plan-visit.html">Plan Visit</a></li>
+          <li><a href="about.html">About &amp; Docs</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <p class="section-eyebrow">Regional Directory</p>
+        <h1 id="main-content" tabindex="-1">Destinations Around Debre Birhan</h1>
+        <p>
+          Filter six documented North Shewa sites by keyword, category, or trip duration, and inspect route notes before planning your itinerary.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <search class="filter-panel">
+          <form id="destination-filter-form" action="#destinations-grid" method="GET">
+            <div class="filter-controls">
+              <div class="field">
+                <label for="site-search">Search by site name, town, or feature</label>
+                <span id="search-hint" class="hint">Try words such as Ankober, forest, wool, Menelik, or grassland.</span>
+                <input
+                  type="search"
+                  id="site-search"
+                  name="q"
+                  aria-describedby="search-hint"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                >
+              </div>
+
+              <div class="field">
+                <label for="access-filter">Trip duration &amp; access</label>
+                <span id="access-hint" class="hint">Filter by how long it takes from Debre Birhan.</span>
+                <select id="access-filter" name="access" aria-describedby="access-hint">
+                  <option value="all">All trip durations</option>
+                  <option value="local">In-town / Half-day</option>
+                  <option value="day-trip">Full day trip</option>
+                  <option value="overnight">Overnight recommended</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="filter-buttons" role="group" aria-label="Filter destinations by category">
+              <button type="button" class="filter-btn" data-category="all" aria-pressed="true">All Sites</button>
+              <button type="button" class="filter-btn" data-category="heritage" aria-pressed="false">Heritage</button>
+              <button type="button" class="filter-btn" data-category="nature" aria-pressed="false">Nature</button>
+              <button type="button" class="filter-btn" data-category="craft" aria-pressed="false">Culture &amp; Craft</button>
+            </div>
+          </form>
+        </search>
+
+        <p id="results-summary" class="results-summary" aria-live="polite">
+          Showing 6 of 6 destinations.
+        </p>
+
+        <div id="destinations-grid" class="card-grid">
+          <article class="card" id="ankober-palace" data-category="heritage" data-access="day-trip" data-keywords="ankober palace menelik historical stone ridge rift valley viewpoint">
+            <img
+              src="images/ankober-palace.jpg"
+              alt="Historic stone and timber buildings on the Ankober hilltop ridge beside a paved footpath"
+              width="960"
+              height="540"
+              loading="lazy"
+            >
+            <div class="card-meta">
+              <span class="tag">Heritage</span>
+              <span>42 km east | Full day trip</span>
+            </div>
+            <h2>Ankober Historic Ridge &amp; Palace</h2>
+            <p>
+              Former 19th-century capital of the Kingdom of Shewa under Emperor Menelik II, offering stone hilltop ruins, local historical context, and wide views down the eastern escarpment.
+            </p>
+            <footer>
+              <button type="button" class="button button--secondary detail-trigger" data-site="ankober-palace">
+                Read field notes <span class="visually-hidden">for Ankober Historic Ridge &amp; Palace</span>
+              </button>
+            </footer>
+          </article>
+
+          <article class="card" id="menz-guassa" data-category="nature" data-access="overnight" data-keywords="menz guassa conservation afro-alpine plateau giant lobelia ethiopian wolf gelada trekking">
+            <img
+              src="images/menz-guassa.jpg"
+              alt="Golden Guassa tussock grass moorland with giant lobelia plants on the Menz Guassa plateau"
+              width="960"
+              height="540"
+              loading="lazy"
+            >
+            <div class="card-meta">
+              <span class="tag">Nature</span>
+              <span>135 km north | Overnight</span>
+            </div>
+            <h2>Menz Guassa Community Conservation Area</h2>
+            <p>
+              High-elevation moorland managed by surrounding communities through customary Qero resource rules, protecting endemic Ethiopian wildlife and tall tussock grasses.
+            </p>
+            <footer>
+              <button type="button" class="button button--secondary detail-trigger" data-site="menz-guassa">
+                Read field notes <span class="visually-hidden">for Menz Guassa Community Conservation Area</span>
+              </button>
+            </footer>
+          </article>
+
+          <article class="card" id="debre-birhan-church" data-category="heritage" data-access="local" data-keywords="debre birhan selassie church zera yaqob orthodox heritage stone courtyard">
+            <img
+              src="images/debre-birhan-church.jpg"
+              alt="Circular stone Ethiopian Orthodox church surrounded by dry-stone wall and olive trees in Debre Birhan"
+              width="960"
+              height="540"
+              loading="lazy"
+            >
+            <div class="card-meta">
+              <span class="tag">Heritage</span>
+              <span>Debre Birhan | Half-day</span>
+            </div>
+            <h2>Debre Birhan Selassie Historic Church</h2>
+            <p>
+              Landmark sanctuary associated with Emperor Zara Yaqob's fifteenth-century settlement at Debre Birhan, set within a quiet tree-shaded stone compound.
+            </p>
+            <footer>
+              <button type="button" class="button button--secondary detail-trigger" data-site="debre-birhan-church">
+                Read field notes <span class="visually-hidden">for Debre Birhan Selassie Historic Church</span>
+              </button>
+            </footer>
+          </article>
+
+          <article class="card" id="wof-washa" data-category="nature" data-access="day-trip" data-keywords="wof washa forest indigenous juniper podocarpus cloud hiking birdwatching trail">
+            <img
+              src="images/wof-washa-forest.jpg"
+              alt="Moss-covered ancient juniper trees along an earthen footpath in Wof Washa Natural Forest"
+              width="960"
+              height="540"
+              loading="lazy"
+            >
+            <div class="card-meta">
+              <span class="tag">Nature</span>
+              <span>38 km east | Full day trip</span>
+            </div>
+            <h2>Wof Washa Natural Forest</h2>
+            <p>
+              One of Ethiopia's oldest indigenous highland montane forests, stretching down steep escarpment slopes between Debre Birhan and Ankober with dense juniper stands.
+            </p>
+            <footer>
+              <button type="button" class="button button--secondary detail-trigger" data-site="wof-washa">
+                Read field notes <span class="visually-hidden">for Wof Washa Natural Forest</span>
+              </button>
+            </footer>
+          </article>
+
+          <article class="card" id="wool-weaving" data-category="craft" data-access="local" data-keywords="debre birhan wool blanket weaving loom artisan craft cooperative market">
+            <img
+              src="images/debre-birhan-weaving.jpg"
+              alt="Handloom weaver working beside stacked striped sheep-wool blankets in Debre Birhan"
+              width="960"
+              height="540"
+              loading="lazy"
+            >
+            <div class="card-meta">
+              <span class="tag">Culture &amp; Craft</span>
+              <span>Debre Birhan | Half-day</span>
+            </div>
+            <h2>Debre Birhan Wool Weaving Workshops</h2>
+            <p>
+              Traditional weaving workshops and cooperative stalls producing thick highland sheep-wool blankets, shawls, and natural-toned textiles spun for cold mountain weather.
+            </p>
+            <footer>
+              <button type="button" class="button button--secondary detail-trigger" data-site="wool-weaving">
+                Read field notes <span class="visually-hidden">for Debre Birhan Wool Weaving Workshops</span>
+              </button>
+            </footer>
+          </article>
+
+          <article class="card" id="gemassa-gedel" data-category="nature" data-access="local" data-keywords="gemassa gedel cliff escarpment canyon viewpoint sunset trail highland hiking">
+            <img
+              src="images/gemassa-gedel.jpg"
+              alt="Basalt cliff edge at Gemassa Gedel overlooking terraced canyon valleys in North Shewa"
+              width="960"
+              height="540"
+              loading="lazy"
+            >
+            <div class="card-meta">
+              <span class="tag">Nature</span>
+              <span>22 km north | Half-day</span>
+            </div>
+            <h2>Gemassa Gedel Escarpment Overlook</h2>
+            <p>
+              Steep basalt rim overlooking deep terraced canyons north of Debre Birhan, popular for morning walks, photography, and short geological field outings.
+            </p>
+            <footer>
+              <button type="button" class="button button--secondary detail-trigger" data-site="gemassa-gedel">
+                Read field notes <span class="visually-hidden">for Gemassa Gedel Escarpment Overlook</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+
+        <div id="no-results" class="empty-state" hidden>
+          <h2>No matching destinations found</h2>
+          <p>No North Shewa sites match your current search term and filter selection.</p>
+          <button type="button" id="reset-filters-btn" class="button button--primary">Reset All Filters</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="site-detail-dialog" class="site-dialog" closedby="any" aria-labelledby="dialog-title">
+    <div class="dialog-body">
+      <div class="dialog-header">
+        <div>
+          <p id="dialog-category" class="section-eyebrow">Category</p>
+          <h2 id="dialog-title">Site Title</h2>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="button button--secondary">Close</button>
+        </form>
+      </div>
+
+      <img id="dialog-image" src="images/ankober-palace.jpg" alt="" width="960" height="540">
+
+      <dl class="definition-list">
+        <dt>Distance &amp; Elevation</dt>
+        <dd id="dialog-distance"></dd>
+
+        <dt>Recommended Access</dt>
+        <dd id="dialog-route"></dd>
+
+        <dt>Practical Visitor Notes</dt>
+        <dd id="dialog-notes"></dd>
+      </dl>
+
+      <div class="dialog-actions">
+        <a id="dialog-plan-link" class="button button--primary" href="plan-visit.html">Estimate Budget for This Site</a>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>North Shewa Visitor &amp; Heritage Guide</h2>
+          <p>
+            Academic mini-project built for Internet and Web Programming I, Department of Information System, Debre Birhan University.
+          </p>
+        </div>
+        <div>
+          <h3>Site Pages</h3>
+          <ul>
+            <li><a href="index.html">Home Overview</a></li>
+            <li><a href="destinations.html">Destinations Directory</a></li>
+            <li><a href="plan-visit.html">Visit Planner &amp; Inquiry</a></li>
+            <li><a href="about.html">About &amp; Documentation</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Visitor Notes</h3>
+          <p>
+            Always dress respectfully when entering historic churches and consult local guides before entering conservation trails.
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>College of Computing, Department of Information System — Group Mini Project (Group Size: 5).</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
