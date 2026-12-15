@@ -10,12 +10,12 @@ Course mini-project for **Internet and Web Programming I**, Department of Inform
 - **Group Size:** 5 (Member 1 to Member 5)
 - **Technologies:** Semantic HTML5, External CSS3, Vanilla JavaScript (ES6+)
 
-## Planned Site Structure
+## Implemented Site Structure
 
-1. `index.html` — Regional overview, featured highland landmarks, and quick navigation.
-2. `destinations.html` — Searchable and filterable catalog of North Shewa heritage, nature, and craft sites.
-3. `plan-visit.html` — Seasonal travel guide, visitor comparison table, ETB trip cost estimator, and validated inquiry form (Implemented on `feature/visit-planner-and-form`).
-4. `about.html` — Problem statement, intended users, group work distribution, accessibility notes, and source citations.
+1. `index.html` — Regional overview, featured highland landmarks, and quick navigation (`feature/site-shell-and-home`).
+2. `destinations.html` — Searchable and filterable catalog of North Shewa heritage, nature, and craft sites (`feature/destinations-directory`).
+3. `plan-visit.html` — Seasonal travel guide, visitor comparison table, ETB trip cost estimator, and validated inquiry form (`feature/visit-planner-and-form`).
+4. `about.html` — Problem statement, intended users, group work distribution, accessibility notes, and source citations (`feature/about-and-credits`).
 
 ## Local Preview
 

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About &amp; Docs | North Shewa Visitor &amp; Heritage Guide</title>
+  <meta name="description" content="Problem statement, intended audience, group work division for Members 1 to 5, accessibility standards, and media citations.">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/navigation.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html">
+        <svg class="brand-mark" aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="4" fill="#1F4A38"/>
+          <path d="M4 21L10.5 11L15 17L19 12.5L24 21H4Z" fill="#F6F4EF"/>
+          <circle cx="20.5" cy="8.5" r="2.2" fill="#E4B49F"/>
+        </svg>
+        <span>North Shewa Guide</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+          aria-expanded="false"
+        >
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="6" x2="20" y2="6"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="18" x2="20" y2="18"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="destinations.html">Destinations</a></li>
+          <li><a href="plan-visit.html">Plan Visit</a></li>
+          <li><a href="about.html" aria-current="page">About &amp; Docs</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <p class="section-eyebrow">Course Documentation</p>
+        <h1 id="main-content" tabindex="-1">About This Project &amp; Team Roles</h1>
+        <p>
+          Developed for Internet and Web Programming I at the Department of Information System, College of Computing, Debre Birhan University.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container two-col">
+        <article class="panel-card">
+          <h2>Problem Statement</h2>
+          <p>
+            Visitors arriving in Debre Birhan and nearby North Shewa towns often encounter scattered or incomplete information regarding site distances, elevation changes, seasonal trail conditions, public minibus routes, and expected local expenses in Ethiopian Birr (ETB).
+          </p>
+          <p>
+            Without consolidated planning guidance, day travelers and university field-trip groups struggle to estimate travel time, pack appropriately for highland night temperatures, or identify heritage versus nature destinations within their schedule.
+          </p>
+        </article>
+
+        <article class="panel-card">
+          <h2>Project Purpose &amp; Intended Users</h2>
+          <p>
+            This static multi-page website organizes essential regional visitor information into an accessible, mobile-ready guide that runs reliably offline or over low-bandwidth local connections.
+          </p>
+          <ul>
+            <li><strong>University students and faculty:</strong> Planning academic field trips, weekend excursions, and cultural study visits around Debre Birhan.</li>
+            <li><strong>Domestic and regional travelers:</strong> Comparing half-day town sites against full-day escarpment routes before departure.</li>
+            <li><strong>Nature and heritage visitors:</strong> Estimating realistic ETB transport, guide, meal, and lodging costs prior to travel.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section--subtle">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Group Collaboration</p>
+          <h2>Division of Work Across 5 Members</h2>
+          <p>
+            Work was organized across dedicated feature branches in Git so every team member owns specific pages, stylesheets, scripts, and testing tasks.
+          </p>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="team-table-caption" class="table-wrapper table-wrapper--responsive">
+          <table>
+            <caption id="team-table-caption">Group member role assignments and owned repository branches</caption>
+            <thead>
+              <tr>
+                <th scope="col">Group Member</th>
+                <th scope="col">Git Branch</th>
+                <th scope="col">Owned Files</th>
+                <th scope="col">Core Responsibilities</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Member 1</th>
+                <td data-label="Git Branch"><code>feature/site-shell-and-home</code></td>
+                <td data-label="Owned Files"><code>index.html</code>, <code>css/styles.css</code>, <code>js/navigation.js</code></td>
+                <td data-label="Core Responsibilities">Shared design tokens, responsive popover header, semantic landmarks, and home page overview.</td>
+              </tr>
+              <tr>
+                <th scope="row">Member 2</th>
+                <td data-label="Git Branch"><code>feature/destinations-directory</code></td>
+                <td data-label="Owned Files"><code>destinations.html</code>, <code>js/destinations.js</code></td>
+                <td data-label="Core Responsibilities">Six destination cards, live keyword search, category/duration filtering, and native dialog field notes.</td>
+              </tr>
+              <tr>
+                <th scope="row">Member 3</th>
+                <td data-label="Git Branch"><code>feature/visit-planner-and-form</code></td>
+                <td data-label="Owned Files"><code>plan-visit.html</code>, <code>js/planner.js</code></td>
+                <td data-label="Core Responsibilities">Accessible seasonal tabs, responsive route table, ETB trip budget calculator, and inquiry form validation.</td>
+              </tr>
+              <tr>
+                <th scope="row">Member 4</th>
+                <td data-label="Git Branch"><code>feature/about-and-credits</code></td>
+                <td data-label="Owned Files"><code>about.html</code>, <code>images/*</code></td>
+                <td data-label="Core Responsibilities">Problem statement, user scope, regional photography optimization, accessibility notes, and source citations.</td>
+              </tr>
+              <tr>
+                <th scope="row">Member 5</th>
+                <td data-label="Git Branch"><code>docs/testing-and-report</code></td>
+                <td data-label="Owned Files"><code>docs/PROJECT_REPORT.md</code>, <code>docs/TESTING_CHECKLIST.md</code>, <code>docs/GIT_WORKFLOW.md</code></td>
+                <td data-label="Core Responsibilities">Cross-viewport testing, developer tools verification, Git merge review, and final submission report.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container two-col">
+        <article class="panel-card">
+          <h2>Web Technology Summary</h2>
+          <dl class="definition-list">
+            <dt>Semantic HTML5</dt>
+            <dd>
+              All four pages use landmarks (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code>), <code>&lt;search&gt;</code>, <code>&lt;dialog&gt;</code>, <code>&lt;figure&gt;</code>, ordered heading hierarchy, and associated form labels.
+            </dd>
+            <dt>External CSS3</dt>
+            <dd>
+              One shared stylesheet demonstrates custom properties, box model sizing, Flexbox, CSS Grid, <code>@container</code> queries for adaptive cards and tables, and post-interaction <code>:user-invalid</code> styling.
+            </dd>
+            <dt>Vanilla JavaScript</dt>
+            <dd>
+              Modular scripts handle responsive navbar overflow measurement, live search and filtering, modal field-note inspection, keyboard-navigable tabs, ETB budget calculation, and ARIA-synced form validation.
+            </dd>
+          </dl>
+        </article>
+
+        <article class="panel-card">
+          <h2>Accessibility &amp; Media Citations</h2>
+          <p>
+            Every image carries a descriptive <code>alt</code> attribute with explicit <code>width</code> and <code>height</code> dimensions to prevent layout shift. Interactive elements preserve visible <code>:focus-visible</code> outlines, minimum 44 px targets, and WCAG AA color contrast.
+          </p>
+          <h3>Source &amp; Media Attribution</h3>
+          <ul>
+            <li>
+              <strong>Regional photography (<code>images/*.jpg</code>):</strong> Seven documentary-style highland illustrations generated specifically for this academic project using Nano Banana AI image generation and optimized locally via Python Pillow; no external copyrighted photos or third-party CSS/JS templates were copied.
+            </li>
+            <li>
+              <strong>Regional context:</strong> Geographic distances, elevations, and site descriptions reflect publicly known reference facts for Debre Birhan, Ankober, Menz Guassa Community Conservation Area, and Wof Washa Forest in North Shewa Zone, Ethiopia.
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>North Shewa Visitor &amp; Heritage Guide</h2>
+          <p>
+            Academic mini-project built for Internet and Web Programming I, Department of Information System, Debre Birhan University.
+          </p>
+        </div>
+        <div>
+          <h3>Site Pages</h3>
+          <ul>
+            <li><a href="index.html">Home Overview</a></li>
+            <li><a href="destinations.html">Destinations Directory</a></li>
+            <li><a href="plan-visit.html">Visit Planner &amp; Inquiry</a></li>
+            <li><a href="about.html">About &amp; Documentation</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Academic Information</h3>
+          <p>
+            Instructor: Abay. S | Department of Information System | College of Computing, Debre Birhan University.
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>College of Computing, Department of Information System — Group Mini Project (Group Size: 5).</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
