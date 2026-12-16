@@ -13,6 +13,7 @@
   <script src="js/planner.js" defer></script>
 </head>
 <body>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
   <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
 
   <header class="site-header">
@@ -35,7 +36,7 @@
           aria-controls="site-menu"
           aria-expanded="false"
         >
-          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="4" y1="6" x2="20" y2="6"/>
             <line x1="4" y1="12" x2="20" y2="12"/>
             <line x1="4" y1="18" x2="20" y2="18"/>
@@ -54,24 +55,42 @@
   </header>
 
   <main>
-    <section class="page-banner">
-      <div class="container">
-        <p class="section-eyebrow">Visitor Logistics</p>
+    <section class="subhero-parallax">
+      <img
+        class="subhero-parallax__bg"
+        src="images/menz-guassa.jpg"
+        alt="Golden Guassa tussock grasses and giant lobelia plants across the Menz Guassa highland plateau"
+        width="960"
+        height="540"
+        fetchpriority="high"
+      >
+      <div class="subhero-parallax__scrim" aria-hidden="true"></div>
+
+      <div class="container subhero-parallax__inner">
+        <p class="section-eyebrow section-eyebrow--hero">Visitor Logistics</p>
         <h1 id="main-content" tabindex="-1">Plan Your Visit to North Shewa</h1>
-        <p>
-          Compare seasonal travel conditions, review transport distances from Debre Birhan, estimate trip costs in Ethiopian Birr, and submit a visit inquiry.
+        <p class="hero-lead">
+          Compare seasonal highland conditions, review route times from Debre Birhan, model Ethiopian Birr (ETB) group costs, and prepare an excursion inquiry.
         </p>
+
+        <nav class="quick-jump-nav" aria-label="Page sections">
+          <a class="jump-pill" href="#seasonal-timing">Seasonal Timing</a>
+          <a class="jump-pill" href="#route-matrix">Route Matrix</a>
+          <a class="jump-pill" href="#budget-calculator">Cost Estimator</a>
+          <a class="jump-pill" href="#inquiry-panel">Visit Inquiry</a>
+        </nav>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="seasonal-timing">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header" data-reveal>
           <p class="section-eyebrow">Seasonal Timing</p>
           <h2>When to Travel &amp; What to Pack</h2>
+          <p>Switch tabs or use the Left and Right arrow keys to compare seasonal road conditions, highland temperatures, and weekly market timing.</p>
         </div>
 
-        <div class="tabs">
+        <div class="tabs" data-reveal>
           <div class="tablist" role="tablist" aria-label="Seasonal conditions in North Shewa">
             <button type="button" role="tab" id="tab-dry" aria-selected="true" tabindex="0">Dry Season (Oct to May)</button>
             <button type="button" role="tab" id="tab-rainy" aria-selected="false" tabindex="-1">Kiremt Rainy Season (Jun to Sep)</button>
@@ -80,110 +99,199 @@
 
           <div role="tabpanel" id="panel-dry" aria-labelledby="tab-dry" tabindex="0">
             <div class="tab-panel-inner">
-              <h3>Bega &amp; Belg Dry Window (October to May)</h3>
-              <p>
-                Clear morning skies along the Ankober escarpment and dry rural trails to Menz Guassa make October through May the most predictable period for road travel and ridge hiking.
-              </p>
-              <ul>
-                <li>Daytime plateau temperatures typically range from 16 C to 21 C; overnight lows between November and January often dip near 4 C to 7 C.</li>
-                <li>Pack a windproof outer jacket, warm wool sweater for evenings, sun protection, and sturdy trail shoes.</li>
-                <li>Short Belg showers sometimes arrive in March and April, bringing green slopes without closing main gravel links.</li>
-              </ul>
+              <div class="season-grid">
+                <div class="season-summary">
+                  <h3>Bega &amp; Belg Dry Window (October to May)</h3>
+                  <p>
+                    Clear morning skies along the Ankober escarpment and dry rural trails to Menz Guassa make October through May the most predictable period for road travel and ridge hiking.
+                  </p>
+                  <dl class="season-metrics">
+                    <div class="season-metric">
+                      <dt>Daytime Plateau</dt>
+                      <dd>16 C to 21 C</dd>
+                    </div>
+                    <div class="season-metric">
+                      <dt>Overnight Lows</dt>
+                      <dd>4 C to 7 C (Nov–Jan)</dd>
+                    </div>
+                    <div class="season-metric">
+                      <dt>Trail Condition</dt>
+                      <dd>Firm &amp; dry</dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <ul class="season-checklist">
+                  <li>Pack a windproof outer layer and wool sweater for sharp post-sunset drops in Debre Birhan and Menz.</li>
+                  <li>Carry sun protection and reusable water bottles for exposed ridge trails at Gemassa Gedel.</li>
+                  <li>Expect occasional short Belg afternoon showers in March and April without major road delays.</li>
+                </ul>
+              </div>
             </div>
           </div>
 
           <div role="tabpanel" id="panel-rainy" aria-labelledby="tab-rainy" tabindex="-1" hidden="until-found">
             <div class="tab-panel-inner">
-              <h3>Kiremt Green Season (June to September)</h3>
-              <p>
-                Heavy highland rains transform pastures and crops across North Shewa, while misty forest trails inside Wof Washa and steeper rural roads require extra caution.
-              </p>
-              <ul>
-                <li>Paved Highway 2 between Addis Ababa and Debre Birhan remains accessible year-round, though fog reduces early-morning visibility.</li>
-                <li>Rural trails at Menz Guassa and Wof Washa become muddy; waterproof footwear, gaiters, and rain shells are necessary.</li>
-                <li>Allow wider travel margins when connecting by minibus beyond Debre Birhan.</li>
-              </ul>
+              <div class="season-grid">
+                <div class="season-summary">
+                  <h3>Kiremt Green Season (June to September)</h3>
+                  <p>
+                    Heavy highland rains transform pastures and crops across North Shewa, while misty forest trails inside Wof Washa and steeper rural roads require extra margin and rain gear.
+                  </p>
+                  <dl class="season-metrics">
+                    <div class="season-metric">
+                      <dt>Daytime Plateau</dt>
+                      <dd>12 C to 17 C</dd>
+                    </div>
+                    <div class="season-metric">
+                      <dt>Highway 2 Access</dt>
+                      <dd>Paved year-round</dd>
+                    </div>
+                    <div class="season-metric">
+                      <dt>Trail Condition</dt>
+                      <dd>Muddy &amp; misty</dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <ul class="season-checklist">
+                  <li>Allow wider travel margins when transferring from Highway 2 minibuses onto gravel spurs toward Ankober or Mehal Meda.</li>
+                  <li>Wear waterproof hiking boots with treaded soles and carry a packable rain shell.</li>
+                  <li>Early morning escarpment viewpoints often clear briefly before mid-afternoon cloud cover arrives.</li>
+                </ul>
+              </div>
             </div>
           </div>
 
           <div role="tabpanel" id="panel-calendar" aria-labelledby="tab-calendar" tabindex="-1" hidden="until-found">
             <div class="tab-panel-inner">
-              <h3>Weekly Markets &amp; Regional Observances</h3>
-              <p>
-                Local agricultural and craft markets animate Debre Birhan and surrounding towns each week, offering visitors insight into regional trade and weaving traditions.
-              </p>
-              <ul>
-                <li>Saturday markets in Debre Birhan showcase hand-spun sheep wool, woven blankets, grains, and highland honey.</li>
-                <li>Major Ethiopian Orthodox celebrations such as Meskel (late September) and Timket (January) draw large community gatherings at historic churches.</li>
-                <li>Book accommodation in Debre Birhan early if traveling during major regional festivals or university graduation weeks.</li>
-              </ul>
+              <div class="season-grid">
+                <div class="season-summary">
+                  <h3>Weekly Markets &amp; Regional Observances</h3>
+                  <p>
+                    Local agricultural and craft markets animate Debre Birhan and surrounding towns each week, offering visitors direct contact with weavers, honey producers, and regional trade.
+                  </p>
+                  <dl class="season-metrics">
+                    <div class="season-metric">
+                      <dt>Main Market Day</dt>
+                      <dd>Saturdays (Debre Birhan)</dd>
+                    </div>
+                    <div class="season-metric">
+                      <dt>Major Festivals</dt>
+                      <dd>Meskel &amp; Timket</dd>
+                    </div>
+                    <div class="season-metric">
+                      <dt>Lodging Advice</dt>
+                      <dd>Reserve early</dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <ul class="season-checklist">
+                  <li>Visit Debre Birhan Saturday markets before noon to browse hand-spun sheep wool, blankets, and highland honey.</li>
+                  <li>Major Ethiopian Orthodox observances in September (Meskel) and January (Timket) bring large crowds to historic church compounds.</li>
+                  <li>Coordinate town stays in advance during regional festivals and Debre Birhan University graduation weeks.</li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section section--subtle">
+    <section class="section section--subtle" id="route-matrix">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header" data-reveal>
           <p class="section-eyebrow">Route Matrix</p>
           <h2>Distances, Elevation &amp; Transport Summary</h2>
+          <p>Compare travel distances from Debre Birhan town center, or send any destination directly into the ETB Cost Estimator below.</p>
         </div>
 
-        <div tabindex="0" role="region" aria-labelledby="route-table-caption" class="table-wrapper table-wrapper--responsive">
+        <div tabindex="0" role="region" aria-labelledby="route-table-caption" class="table-wrapper table-wrapper--responsive" data-reveal>
           <table>
             <caption id="route-table-caption">Travel times and base access from Debre Birhan town center</caption>
             <thead>
               <tr>
                 <th scope="col">Destination</th>
-                <th scope="col">Distance from Debre Birhan</th>
+                <th scope="col">Distance</th>
                 <th scope="col">Elevation</th>
                 <th scope="col">Primary Transport</th>
                 <th scope="col">Recommended Stay</th>
+                <th scope="col">Estimator</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <th scope="row">Ankober Historic Ridge</th>
-                <td data-label="Distance from Debre Birhan">42 km east</td>
-                <td data-label="Elevation">2,950 m</td>
+                <td data-label="Distance">42 km east</td>
+                <td data-label="Elevation"><span class="metric-chip">2,950 m</span></td>
                 <td data-label="Primary Transport">Minibus or chartered car</td>
-                <td data-label="Recommended Stay">Half-day to full day</td>
+                <td data-label="Recommended Stay"><span class="stay-pill">Half to full day</span></td>
+                <td data-label="Estimator">
+                  <button type="button" class="table-action-btn" data-select-site="ankober-palace">
+                    Load <span class="visually-hidden">Ankober Historic Ridge into budget estimator</span>
+                  </button>
+                </td>
               </tr>
               <tr>
                 <th scope="row">Menz Guassa Reserve</th>
-                <td data-label="Distance from Debre Birhan">135 km north</td>
-                <td data-label="Elevation">3,200 m to 3,600 m</td>
-                <td data-label="Primary Transport">Regional bus to Mehal Meda + local vehicle</td>
-                <td data-label="Recommended Stay">1 to 2 nights</td>
+                <td data-label="Distance">135 km north</td>
+                <td data-label="Elevation"><span class="metric-chip">3,200–3,600 m</span></td>
+                <td data-label="Primary Transport">Bus to Mehal Meda + local vehicle</td>
+                <td data-label="Recommended Stay"><span class="stay-pill">1 to 2 nights</span></td>
+                <td data-label="Estimator">
+                  <button type="button" class="table-action-btn" data-select-site="menz-guassa">
+                    Load <span class="visually-hidden">Menz Guassa Reserve into budget estimator</span>
+                  </button>
+                </td>
               </tr>
               <tr>
                 <th scope="row">Debre Birhan Selassie Church</th>
-                <td data-label="Distance from Debre Birhan">2 km (town center)</td>
-                <td data-label="Elevation">2,840 m</td>
+                <td data-label="Distance">2 km (town center)</td>
+                <td data-label="Elevation"><span class="metric-chip">2,840 m</span></td>
                 <td data-label="Primary Transport">On foot or town Bajaj</td>
-                <td data-label="Recommended Stay">1 to 2 hours</td>
+                <td data-label="Recommended Stay"><span class="stay-pill">1 to 2 hours</span></td>
+                <td data-label="Estimator">
+                  <button type="button" class="table-action-btn" data-select-site="debre-birhan-church">
+                    Load <span class="visually-hidden">Debre Birhan Selassie Church into budget estimator</span>
+                  </button>
+                </td>
               </tr>
               <tr>
                 <th scope="row">Wof Washa Natural Forest</th>
-                <td data-label="Distance from Debre Birhan">38 km east</td>
-                <td data-label="Elevation">2,400 m to 3,300 m</td>
+                <td data-label="Distance">38 km east</td>
+                <td data-label="Elevation"><span class="metric-chip">2,400–3,300 m</span></td>
                 <td data-label="Primary Transport">Ankober corridor minibus + hike</td>
-                <td data-label="Recommended Stay">Full day hike</td>
+                <td data-label="Recommended Stay"><span class="stay-pill">Full day hike</span></td>
+                <td data-label="Estimator">
+                  <button type="button" class="table-action-btn" data-select-site="wof-washa">
+                    Load <span class="visually-hidden">Wof Washa Natural Forest into budget estimator</span>
+                  </button>
+                </td>
               </tr>
               <tr>
                 <th scope="row">Wool Weaving Workshops</th>
-                <td data-label="Distance from Debre Birhan">In Debre Birhan</td>
-                <td data-label="Elevation">2,840 m</td>
+                <td data-label="Distance">In Debre Birhan</td>
+                <td data-label="Elevation"><span class="metric-chip">2,840 m</span></td>
                 <td data-label="Primary Transport">Town Bajaj or walking</td>
-                <td data-label="Recommended Stay">2 hours</td>
+                <td data-label="Recommended Stay"><span class="stay-pill">2 hours</span></td>
+                <td data-label="Estimator">
+                  <button type="button" class="table-action-btn" data-select-site="wool-weaving">
+                    Load <span class="visually-hidden">Wool Weaving Workshops into budget estimator</span>
+                  </button>
+                </td>
               </tr>
               <tr>
                 <th scope="row">Gemassa Gedel Overlook</th>
-                <td data-label="Distance from Debre Birhan">22 km north</td>
-                <td data-label="Elevation">3,100 m</td>
+                <td data-label="Distance">22 km north</td>
+                <td data-label="Elevation"><span class="metric-chip">3,100 m</span></td>
                 <td data-label="Primary Transport">Local minibus + ridge walk</td>
-                <td data-label="Recommended Stay">Half-day</td>
+                <td data-label="Recommended Stay"><span class="stay-pill">Half-day</span></td>
+                <td data-label="Estimator">
+                  <button type="button" class="table-action-btn" data-select-site="gemassa-gedel">
+                    Load <span class="visually-hidden">Gemassa Gedel Overlook into budget estimator</span>
+                  </button>
+                </td>
               </tr>
             </tbody>
           </table>
@@ -193,23 +301,26 @@
 
     <section class="section" id="budget-calculator">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header" data-reveal>
           <p class="section-eyebrow">Interactive Tools</p>
           <h2>Trip Cost Estimator &amp; Guided Visit Inquiry</h2>
+          <p>Model realistic Ethiopian Birr (ETB) shared costs for solo or group travel, then validate a visit request below.</p>
         </div>
 
         <div class="planner-layout">
-          <article class="panel-card">
-            <h3 id="calc-heading">Trip Budget Estimator (ETB)</h3>
-            <p>
-              Calculate an educational estimate in Ethiopian Birr (ETB) based on destination, group size, duration, transport style, and local guide support.
-            </p>
+          <article class="panel-card panel-card--calculator" data-reveal>
+            <div class="panel-header">
+              <h3 id="calc-heading">Trip Budget Estimator (ETB)</h3>
+              <p>
+                Adjust destination, travelers, trip length, and transport style to view live shared expenses.
+              </p>
+            </div>
 
             <form id="budget-form" aria-labelledby="calc-heading">
               <div class="field">
                 <label for="calc-site">Primary destination</label>
-                <span id="calc-site-hint" class="hint">Choose a North Shewa destination to estimate transport and entry fees.</span>
-                <select id="calc-site" name="site" aria-describedby="calc-site-hint">
+                <span id="calc-site-hint" class="hint">Select a North Shewa site.</span>
+                <select id="calc-site" name="site" class="brand-select" aria-describedby="calc-site-hint">
                   <option value="ankober-palace">Ankober Historic Ridge &amp; Palace</option>
                   <option value="menz-guassa">Menz Guassa Community Conservation Area</option>
                   <option value="debre-birhan-church">Debre Birhan Selassie Historic Church</option>
@@ -220,55 +331,102 @@
               </div>
 
               <div class="field">
-                <label for="calc-travelers">Number of travelers</label>
-                <span id="calc-travelers-hint" class="hint">Enter between 1 and 20 travelers to share vehicle and guide costs.</span>
-                <input type="number" id="calc-travelers" name="travelers" min="1" max="20" value="2" inputmode="numeric" aria-describedby="calc-travelers-hint" required>
+                <label for="calc-travelers">Number of travelers (1–20)</label>
+                <span id="calc-travelers-hint" class="hint">Shared group headcount for transport and local guide split.</span>
+                <div class="stepper">
+                  <button type="button" id="traveler-dec" class="stepper-btn" aria-label="Decrease travelers">-</button>
+                  <input type="number" id="calc-travelers" name="travelers" min="1" max="20" value="2" inputmode="numeric" aria-describedby="calc-travelers-hint" required>
+                  <button type="button" id="traveler-inc" class="stepper-btn" aria-label="Increase travelers">+</button>
+                </div>
               </div>
 
-              <fieldset>
+              <fieldset class="choice-fieldset">
                 <legend>Trip duration</legend>
-                <div class="radio-row">
-                  <input type="radio" id="dur-half" name="duration" value="half" checked>
-                  <label for="dur-half">Half-day outing (meals only, no overnight stay)</label>
-                </div>
-                <div class="radio-row">
-                  <input type="radio" id="dur-full" name="duration" value="full">
-                  <label for="dur-full">Full day excursion</label>
-                </div>
-                <div class="radio-row">
-                  <input type="radio" id="dur-overnight" name="duration" value="overnight">
-                  <label for="dur-overnight">Overnight trip (includes 1 night mid-range lodging)</label>
+                <div class="choice-grid">
+                  <label class="choice-card" for="dur-half">
+                    <input type="radio" id="dur-half" name="duration" value="half" checked>
+                    <span class="choice-card__body">
+                      <span class="choice-card__title">Half-day outing</span>
+                      <span class="choice-card__meta">Meals only, return to town</span>
+                    </span>
+                  </label>
+                  <label class="choice-card" for="dur-full">
+                    <input type="radio" id="dur-full" name="duration" value="full">
+                    <span class="choice-card__body">
+                      <span class="choice-card__title">Full day excursion</span>
+                      <span class="choice-card__meta">Full day meals &amp; transit</span>
+                    </span>
+                  </label>
+                  <label class="choice-card" for="dur-overnight">
+                    <input type="radio" id="dur-overnight" name="duration" value="overnight">
+                    <span class="choice-card__body">
+                      <span class="choice-card__title">Overnight trip</span>
+                      <span class="choice-card__meta">Includes 1 night lodging</span>
+                    </span>
+                  </label>
                 </div>
               </fieldset>
 
-              <fieldset>
+              <fieldset class="choice-fieldset">
                 <legend>Transport &amp; guide options</legend>
-                <div class="radio-row">
-                  <input type="radio" id="trans-public" name="transport" value="public" checked>
-                  <label for="trans-public">Public minibus / Bajaj transport</label>
+                <div class="choice-grid choice-grid--two">
+                  <label class="choice-card" for="trans-public">
+                    <input type="radio" id="trans-public" name="transport" value="public" checked>
+                    <span class="choice-card__body">
+                      <span class="choice-card__title">Public minibus / Bajaj</span>
+                      <span class="choice-card__meta">Per-seat station fare</span>
+                    </span>
+                  </label>
+                  <label class="choice-card" for="trans-charter">
+                    <input type="radio" id="trans-charter" name="transport" value="charter">
+                    <span class="choice-card__body">
+                      <span class="choice-card__title">Private car or 4x4 charter</span>
+                      <span class="choice-card__meta">Shared vehicle rate (4/car)</span>
+                    </span>
+                  </label>
                 </div>
-                <div class="radio-row">
-                  <input type="radio" id="trans-charter" name="transport" value="charter">
-                  <label for="trans-charter">Private car or 4x4 group charter</label>
-                </div>
-                <div class="checkbox-row">
+
+                <label class="choice-card choice-card--guide" for="calc-guide">
                   <input type="checkbox" id="calc-guide" name="include_guide" value="yes" checked>
-                  <label for="calc-guide">Include local community guide fee</label>
-                </div>
+                  <span class="choice-card__body">
+                    <span class="choice-card__title">Include local community guide fee</span>
+                    <span class="choice-card__meta">Recommended for Menz Guassa, Wof Washa trails, and Ankober heritage context</span>
+                  </span>
+                </label>
               </fieldset>
 
-              <button type="submit" class="button button--primary">Calculate Estimate</button>
+              <button type="submit" class="button button--primary button--full">
+                <span>Calculate Estimate</span>
+                <svg class="icon-inline icon-inline--arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14"/>
+                  <path d="m13 6 6 6-6 6"/>
+                </svg>
+              </button>
             </form>
 
-            <div id="budget-output" class="budget-summary" aria-live="polite">
-              <p class="budget-total" id="budget-total-text">Estimated Total: 1,900 ETB</p>
-              <p id="budget-per-person">Approximate share: 950 ETB per person (2 travelers)</p>
+            <div id="budget-output" class="budget-summary budget-summary--dark" aria-live="polite">
+              <div class="budget-summary__top">
+                <div>
+                  <span class="budget-summary__kicker">Estimated Group Budget</span>
+                  <p class="budget-total" id="budget-total-text">Estimated Total: 1,900 ETB</p>
+                </div>
+                <span class="budget-per-pill" id="budget-per-person">Approximate share: 950 ETB per person (2 travelers)</span>
+              </div>
+
               <div id="budget-bar" class="budget-bar" aria-hidden="true">
                 <span class="budget-bar-segment budget-bar-segment--transport"></span>
                 <span class="budget-bar-segment budget-bar-segment--entry"></span>
                 <span class="budget-bar-segment budget-bar-segment--meals"></span>
                 <span class="budget-bar-segment budget-bar-segment--lodging"></span>
               </div>
+
+              <div class="budget-legend" aria-hidden="true">
+                <span class="legend-item"><i class="legend-dot legend-dot--transport"></i>Transport</span>
+                <span class="legend-item"><i class="legend-dot legend-dot--entry"></i>Entry &amp; Guide</span>
+                <span class="legend-item"><i class="legend-dot legend-dot--meals"></i>Meals</span>
+                <span class="legend-item"><i class="legend-dot legend-dot--lodging"></i>Lodging</span>
+              </div>
+
               <ul class="budget-breakdown" id="budget-breakdown-list">
                 <li>Round-trip transport: 400 ETB</li>
                 <li>Site access &amp; local guide: 600 ETB</li>
@@ -278,78 +436,84 @@
             </div>
           </article>
 
-          <article class="panel-card">
-            <h3 id="inquiry-heading">Guided Visit Inquiry Form</h3>
-            <p>
-              Use this form to prepare a visit request or ask about trail readiness and local guide coordination. Required fields are marked with an asterisk (*).
-            </p>
+          <article class="panel-card" id="inquiry-panel" data-reveal>
+            <div class="panel-header">
+              <h3 id="inquiry-heading">Guided Visit Inquiry Form</h3>
+              <p>
+                Prepare a visit request or ask about trail readiness and guide coordination. Required fields are marked with an asterisk (*).
+              </p>
+            </div>
 
             <form id="inquiry-form" action="#inquiry-heading" method="POST" aria-labelledby="inquiry-heading" novalidate>
-              <div class="field">
-                <label for="visitor-name">Full name <span aria-hidden="true">*</span></label>
-                <span id="name-hint" class="hint">Enter your full name (at least 2 characters).</span>
-                <input
-                  type="text"
-                  id="visitor-name"
-                  name="visitor_name"
-                  autocomplete="name"
-                  minlength="2"
-                  maxlength="100"
-                  required
-                  aria-describedby="name-hint"
-                  data-error="visitor-name-error"
-                >
-                <div id="visitor-name-error" class="error-msg">Error: Enter a full name with at least 2 characters.</div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="visitor-name">Full name <span aria-hidden="true">*</span></label>
+                  <span id="name-hint" class="hint">At least 2 characters.</span>
+                  <input
+                    type="text"
+                    id="visitor-name"
+                    name="visitor_name"
+                    autocomplete="name"
+                    minlength="2"
+                    maxlength="100"
+                    required
+                    aria-describedby="name-hint"
+                    data-error="visitor-name-error"
+                  >
+                  <div id="visitor-name-error" class="error-msg">Error: Enter a full name with at least 2 characters.</div>
+                </div>
+
+                <div class="field">
+                  <label for="visitor-email">Email address <span aria-hidden="true">*</span></label>
+                  <span id="email-hint" class="hint">Format: name@example.com</span>
+                  <input
+                    type="email"
+                    id="visitor-email"
+                    name="visitor_email"
+                    autocomplete="email"
+                    inputmode="email"
+                    autocorrect="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    required
+                    aria-describedby="email-hint"
+                    data-error="visitor-email-error"
+                  >
+                  <div id="visitor-email-error" class="error-msg">Error: Enter a valid email address such as name@example.com.</div>
+                </div>
               </div>
 
-              <div class="field">
-                <label for="visitor-email">Email address <span aria-hidden="true">*</span></label>
-                <span id="email-hint" class="hint">Format: name@example.com</span>
-                <input
-                  type="email"
-                  id="visitor-email"
-                  name="visitor_email"
-                  autocomplete="email"
-                  inputmode="email"
-                  autocorrect="off"
-                  autocapitalize="none"
-                  spellcheck="false"
-                  required
-                  aria-describedby="email-hint"
-                  data-error="visitor-email-error"
-                >
-                <div id="visitor-email-error" class="error-msg">Error: Enter a valid email address such as name@example.com.</div>
-              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="visitor-phone">Ethiopian phone number <span aria-hidden="true">*</span></label>
+                  <span id="phone-hint" class="hint">0911223344 or +251 91 122 3344</span>
+                  <input
+                    type="tel"
+                    id="visitor-phone"
+                    name="visitor_phone"
+                    autocomplete="tel"
+                    inputmode="tel"
+                    required
+                    pattern="^(\+?251|0)?[\s\-]?[79]([\s\-]?\d){8}$"
+                    aria-describedby="phone-hint"
+                    data-error="visitor-phone-error"
+                  >
+                  <div id="visitor-phone-error" class="error-msg">Error: Enter a valid 10-digit Ethiopian mobile number starting with 09, 07, or +251.</div>
+                </div>
 
-              <div class="field">
-                <label for="visitor-phone">Ethiopian phone number <span aria-hidden="true">*</span></label>
-                <span id="phone-hint" class="hint">Example: 0911223344 or +251 91 122 3344.</span>
-                <input
-                  type="tel"
-                  id="visitor-phone"
-                  name="visitor_phone"
-                  autocomplete="tel"
-                  inputmode="tel"
-                  required
-                  pattern="^(\+?251|0)?[\s\-]?[79]([\s\-]?\d){8}$"
-                  aria-describedby="phone-hint"
-                  data-error="visitor-phone-error"
-                >
-                <div id="visitor-phone-error" class="error-msg">Error: Enter a valid 10-digit Ethiopian mobile number starting with 09, 07, or +251.</div>
-              </div>
-
-              <div class="field">
-                <label for="visit-date">Preferred arrival date <span aria-hidden="true">*</span></label>
-                <span id="date-hint" class="hint">Select today or an upcoming date.</span>
-                <input
-                  type="date"
-                  id="visit-date"
-                  name="visit_date"
-                  required
-                  aria-describedby="date-hint"
-                  data-error="visit-date-error"
-                >
-                <div id="visit-date-error" class="error-msg">Error: Select today or a future arrival date.</div>
+                <div class="field">
+                  <label for="visit-date">Preferred arrival date <span aria-hidden="true">*</span></label>
+                  <span id="date-hint" class="hint">Today or an upcoming date.</span>
+                  <input
+                    type="date"
+                    id="visit-date"
+                    name="visit_date"
+                    required
+                    aria-describedby="date-hint"
+                    data-error="visit-date-error"
+                  >
+                  <div id="visit-date-error" class="error-msg">Error: Select today or a future arrival date.</div>
+                </div>
               </div>
 
               <div class="field">
@@ -358,11 +522,12 @@
                 <select
                   id="inquiry-site"
                   name="inquiry_site"
+                  class="brand-select"
                   required
                   aria-describedby="inquiry-site-hint"
                   data-error="inquiry-site-error"
                 >
-                  <option value="">Select a destination</option>
+                  <option value="" disabled selected>Select a destination</option>
                   <option value="Ankober Historic Ridge & Palace">Ankober Historic Ridge &amp; Palace</option>
                   <option value="Menz Guassa Community Conservation Area">Menz Guassa Community Conservation Area</option>
                   <option value="Debre Birhan Selassie Historic Church">Debre Birhan Selassie Historic Church</option>
@@ -384,7 +549,13 @@
                 ></textarea>
               </div>
 
-              <button type="submit" class="button button--accent">Submit Visit Inquiry</button>
+              <button type="submit" class="button button--accent button--full">
+                <span>Submit Visit Inquiry</span>
+                <svg class="icon-inline icon-inline--arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14"/>
+                  <path d="m13 6 6 6-6 6"/>
+                </svg>
+              </button>
             </form>
 
             <div id="inquiry-status" class="status-box" role="status" aria-live="polite" hidden></div>

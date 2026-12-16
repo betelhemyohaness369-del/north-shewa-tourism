@@ -116,6 +116,8 @@
   const budgetForm = document.getElementById("budget-form");
   const calcSite = document.getElementById("calc-site");
   const calcTravelers = document.getElementById("calc-travelers");
+  const travelerDecBtn = document.getElementById("traveler-dec");
+  const travelerIncBtn = document.getElementById("traveler-inc");
   const calcGuide = document.getElementById("calc-guide");
   const totalTextEl = document.getElementById("budget-total-text");
   const perPersonEl = document.getElementById("budget-per-person");
@@ -201,8 +203,53 @@
     });
 
     budgetForm.addEventListener("change", updateBudgetEstimate);
+    budgetForm.addEventListener("input", (event) => {
+      if (event.target === calcTravelers) {
+        updateBudgetEstimate();
+      }
+    });
+
+    if (travelerDecBtn && travelerIncBtn && calcTravelers) {
+      travelerDecBtn.addEventListener("click", () => {
+        const current = Number.parseInt(calcTravelers.value, 10) || 1;
+        calcTravelers.value = String(Math.max(1, current - 1));
+        updateBudgetEstimate();
+      });
+
+      travelerIncBtn.addEventListener("click", () => {
+        const current = Number.parseInt(calcTravelers.value, 10) || 1;
+        calcTravelers.value = String(Math.min(20, current + 1));
+        updateBudgetEstimate();
+      });
+    }
+
     updateBudgetEstimate();
   }
+
+  // Allow route matrix table buttons to prefill estimator and inquiry destination
+  document.querySelectorAll("[data-select-site]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const siteKey = btn.dataset.selectSite;
+      if (!siteKey || !SITE_RATES[siteKey] || !calcSite) return;
+
+      calcSite.value = siteKey;
+      updateBudgetEstimate();
+
+      const inquirySite = document.getElementById("inquiry-site");
+      if (inquirySite) {
+        inquirySite.value = SITE_RATES[siteKey].label;
+      }
+
+      const calcSection = document.getElementById("budget-calculator");
+      const reducedMotion =
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (calcSection) {
+        calcSection.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+      }
+      calcSite.focus();
+    });
+  });
 
   /* ------------------------------------------------------------------------
      3. Accessible Inquiry Form Validation & ARIA Synchronization
