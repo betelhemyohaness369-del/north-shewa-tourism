@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/navigation.js" defer></script>
+  <script src="js/parallax.js" defer></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
@@ -53,64 +54,59 @@
   </header>
 
   <main>
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <p class="section-eyebrow">Debre Birhan &amp; Surrounding Highlands</p>
+    <section class="parallax-hero">
+      <img
+        class="parallax-hero__bg"
+        src="images/ankober-highlands-hero.jpg"
+        alt="Terraced green highland ridges and stone footpath along the Ankober escarpment overlooking distant misty valleys in North Shewa"
+        width="1200"
+        height="675"
+        fetchpriority="high"
+      >
+      <div class="parallax-hero__scrim" aria-hidden="true"></div>
+      <div class="parallax-hero__ridge" aria-hidden="true"></div>
+
+      <div class="container parallax-hero__inner">
+        <div class="parallax-hero__content">
+          <p class="section-eyebrow section-eyebrow--hero">Debre Birhan &amp; Surrounding Highlands</p>
           <h1 id="main-content" tabindex="-1">Visitor Information for North Shewa</h1>
           <p class="hero-lead">
-            Located 130 kilometers northeast of Addis Ababa along Highway 2, Debre Birhan sits on a cool high plateau that links historic escarpment settlements, conservation moorlands, indigenous cloud forest, and active wool weaving workshops.
-          </p>
-          <p>
-            This guide gathers practical routes, seasonal conditions, heritage background, and estimated Ethiopian Birr (ETB) trip costs for students, domestic travelers, and regional researchers.
+            Located 130 kilometers northeast of Addis Ababa along Highway 2, Debre Birhan sits on a cool high plateau linking historic escarpment settlements, conservation moorlands, indigenous cloud forest, and active wool weaving workshops.
           </p>
           <div class="hero-actions">
-            <a class="button button--primary" href="destinations.html">
+            <a class="button button--accent" href="destinations.html">
               <span>Browse Destinations</span>
               <svg class="icon-inline icon-inline--arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M5 12h14"/>
                 <path d="m13 6 6 6-6 6"/>
               </svg>
             </a>
-            <a class="button button--secondary" href="plan-visit.html">Estimate Trip Costs</a>
+            <a class="button button--glass" href="plan-visit.html">Estimate Trip Costs</a>
           </div>
+          <p class="parallax-hero__meta">
+            Escarpment footpath overlooking the eastern rift slopes near Ankober, 42 km east of Debre Birhan (2,950 m).
+          </p>
         </div>
-
-        <figure class="hero-figure">
-          <img
-            src="images/ankober-highlands-hero.jpg"
-            alt="Terraced green highland ridges and stone footpath along the Ankober escarpment overlooking distant misty valleys in North Shewa"
-            width="1200"
-            height="675"
-            fetchpriority="high"
-          >
-          <figcaption>Escarpment footpath overlooking the eastern rift slopes near Ankober, approximately 42 km east of Debre Birhan.</figcaption>
-        </figure>
       </div>
     </section>
 
-    <section class="section section--compact-top">
+    <section id="regional-overview" class="section stats-dock-section">
       <div class="container">
-        <div class="section-header" data-reveal>
-          <p class="section-eyebrow">Regional Overview</p>
-          <h2>North Shewa at a Glance</h2>
-        </div>
-
-        <ul class="stats-list">
+        <ul class="stats-list stats-list--dock">
           <li class="stat-item" data-reveal>
             <span class="stat-label">Regional Hub</span>
             <span class="stat-value">Debre Birhan (2,840 m)</span>
           </li>
           <li class="stat-item" data-reveal>
-            <span class="stat-label">Distance from Addis Ababa</span>
+            <span class="stat-label">From Addis Ababa</span>
             <span class="stat-value">130 km (~2.5 hours)</span>
           </li>
           <li class="stat-item" data-reveal>
-            <span class="stat-label">Highland Plateau Range</span>
+            <span class="stat-label">Highland Plateau</span>
             <span class="stat-value">2,600 m to 3,600 m</span>
           </li>
           <li class="stat-item" data-reveal>
-            <span class="stat-label">Primary Dry Season</span>
+            <span class="stat-label">Dry Window</span>
             <span class="stat-value">October through May</span>
           </li>
         </ul>
@@ -221,43 +217,40 @@
       </div>
     </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="section-header" data-reveal>
-          <p class="section-eyebrow">Trail &amp; Access Planning</p>
-          <h2>Prepare for Altitude and Weather</h2>
-        </div>
+    <section class="parallax-band" aria-labelledby="corridor-heading">
+      <img
+        class="parallax-band__bg"
+        src="images/wof-washa-forest.jpg"
+        alt="Narrow earthen forest path passing tall moss-draped juniper trees in morning mist at Wof Washa"
+        width="960"
+        height="540"
+        loading="lazy"
+      >
+      <div class="parallax-band__scrim" aria-hidden="true"></div>
 
-        <article class="feature-card" data-reveal>
-          <img
-            src="images/wof-washa-forest.jpg"
-            alt="Narrow earthen forest path passing tall moss-draped juniper trees in morning mist at Wof Washa"
-            width="960"
-            height="540"
-            loading="lazy"
-          >
-          <div>
-            <h3>Wof Washa Forest &amp; Corridor Routes</h3>
-            <p>
-              Temperatures across Debre Birhan and the escarpment drop sharply after sunset, especially between November and January. Trails inside Wof Washa Natural Forest and along the Ankober road remain cool under cloud cover even during mid-day.
-            </p>
-            <p>
-              Review seasonal recommendations, transport links from Addis Ababa, and estimated costs per person before scheduling a day trip or weekend study visit.
-            </p>
-            <a class="button button--accent" href="plan-visit.html">
-              <span>Open Trip Planner</span>
-              <svg class="icon-inline icon-inline--arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 12h14"/>
-                <path d="m13 6 6 6-6 6"/>
-              </svg>
-            </a>
-          </div>
+      <div class="container parallax-band__inner">
+        <article class="parallax-band__card">
+          <p class="section-eyebrow">Trail &amp; Access Planning</p>
+          <h2 id="corridor-heading">Prepare for Altitude and Weather</h2>
+          <p>
+            Temperatures across Debre Birhan and the escarpment drop sharply after sunset, especially between November and January. Trails inside Wof Washa Natural Forest and along the Ankober road remain cool under cloud cover even during mid-day.
+          </p>
+          <p>
+            Review seasonal conditions, Highway 2 transport links, and estimated Ethiopian Birr (ETB) trip costs before scheduling a day trip or field study.
+          </p>
+          <a class="button button--accent" href="plan-visit.html">
+            <span>Open Trip Planner</span>
+            <svg class="icon-inline icon-inline--arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"/>
+              <path d="m13 6 6 6-6 6"/>
+            </svg>
+          </a>
         </article>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer site-footer--flush">
     <div class="container">
       <div class="footer-grid">
         <div>
