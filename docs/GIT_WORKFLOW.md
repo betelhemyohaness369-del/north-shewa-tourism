@@ -14,6 +14,7 @@ This repository uses progressive commits across isolated feature branches merged
 | `docs/testing-and-report` | Final project report, testing evidence checklist, and GitHub setup guide | Yes (`--no-ff`) |
 | `feature/modern-ui-polish` | Modern editorial visual design, Google Fonts, pill geometry, `@starting-style` modal/popover motion, and scroll reveals | Yes (`--no-ff`) |
 | `feature/parallax-landing` | Layered parallax hero, Wof Washa mid-page parallax band, and progressive `js/parallax.js` fallback | Yes (`--no-ff`) |
+| `feature/modernize-plan-visit` | Modernized `plan-visit.html` sub-hero, scroll progress bar, seasonal grid, route loader, choice cards, stepper, and branded select | Yes (`--no-ff`) |
 
 To inspect the full branch and merge graph locally:
 
