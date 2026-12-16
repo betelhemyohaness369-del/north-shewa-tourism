@@ -618,8 +618,250 @@ button.button {
   }
 }
 
-/* 6. Modern Editorial Hero & Topographic Page Banners
+/* 6. Layered Parallax Landing Hero, Glass CTA & Mid-Page Parallax Band
    -------------------------------------------------------------------------- */
+.parallax-hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-block-size: min(86dvh, 46rem);
+  padding-block: clamp(4rem, 8vw, 6rem) clamp(5.5rem, 10vw, 8rem);
+  overflow: clip;
+  background-color: #14241c;
+  color: var(--color-text-inverse);
+}
+
+.parallax-hero__bg {
+  position: absolute;
+  inset-inline: 0;
+  inset-block: -12%;
+  inline-size: 100%;
+  block-size: 124%;
+  object-fit: cover;
+  transform: scale(1.12);
+  transform-origin: center;
+  will-change: transform;
+}
+
+.parallax-hero__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(100deg, rgb(12 24 18 / 0.88) 0%, rgb(14 27 21 / 0.66) 52%, rgb(16 30 23 / 0.34) 100%),
+    linear-gradient(to top, rgb(12 24 18 / 0.68) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+.parallax-hero__ridge {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -2px;
+  block-size: clamp(3.5rem, 8vw, 6.5rem);
+  background: radial-gradient(75% 100% at 50% 100%, var(--color-bg-page) 68%, transparent 69%);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.parallax-hero__inner {
+  position: relative;
+  z-index: 2;
+}
+
+.parallax-hero__content {
+  max-inline-size: 42rem;
+  will-change: transform, opacity;
+}
+
+.parallax-hero__content h1 {
+  color: var(--color-text-inverse);
+  margin-block-end: var(--space-md);
+}
+
+.parallax-hero__content .hero-lead {
+  color: #e4eae6;
+  font-size: clamp(1.02rem, 0.96rem + 0.35vw, 1.18rem);
+}
+
+.section-eyebrow--hero {
+  background-color: rgb(255 255 255 / 0.14);
+  color: #f4ccb9;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgb(255 255 255 / 0.16);
+}
+
+.button--glass {
+  background-color: rgb(255 255 255 / 0.14);
+  color: var(--color-text-inverse);
+  border-color: rgb(255 255 255 / 0.36);
+  backdrop-filter: blur(10px);
+}
+
+.button--glass:hover {
+  background-color: rgb(255 255 255 / 0.24);
+  border-color: rgb(255 255 255 / 0.65);
+  color: var(--color-text-inverse);
+}
+
+.parallax-hero__meta {
+  margin-block: var(--space-lg) 0;
+  color: #ced9d2;
+  font-size: 0.88rem;
+  border-inline-start: 2px solid #e4b49f;
+  padding-inline-start: 0.85rem;
+}
+
+.stats-dock-section {
+  position: relative;
+  z-index: 3;
+  padding-block: 0 clamp(2.5rem, 5vw, 3.75rem);
+  margin-block-start: -3.25rem;
+}
+
+.stats-list--dock .stat-item {
+  background-color: rgb(255 255 255 / 0.92);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-md);
+}
+
+.parallax-band {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-block-size: clamp(28rem, 55dvh, 36rem);
+  padding-block: clamp(3rem, 6vw, 4.75rem);
+  overflow: clip;
+  background-color: #14241c;
+}
+
+.parallax-band__bg {
+  position: absolute;
+  inset-inline: 0;
+  inset-block: -18%;
+  inline-size: 100%;
+  block-size: 136%;
+  object-fit: cover;
+  transform: scale(1.16);
+  transform-origin: center;
+  will-change: transform;
+}
+
+.parallax-band__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgb(14 26 20 / 0.72) 0%, rgb(14 26 20 / 0.45) 100%);
+  pointer-events: none;
+}
+
+.parallax-band__inner {
+  position: relative;
+  z-index: 2;
+}
+
+.parallax-band__card {
+  max-inline-size: 38rem;
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  background-color: rgb(255 255 255 / 0.92);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgb(255 255 255 / 0.6);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  will-change: transform;
+}
+
+.parallax-band__card h2 {
+  margin-block-end: var(--space-sm);
+}
+
+.site-footer--flush {
+  margin-block-start: 0;
+}
+
+/* Native CSS Scroll-Driven Parallax (compositor thread, progressive enhancement) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes hero-bg-parallax {
+      from {
+        transform: translate3d(0, 0, 0) scale(1.12);
+      }
+      to {
+        transform: translate3d(0, 125px, 0) scale(1.04);
+      }
+    }
+
+    @keyframes hero-ridge-parallax {
+      from {
+        transform: translate3d(0, 0, 0);
+      }
+      to {
+        transform: translate3d(0, 56px, 0);
+      }
+    }
+
+    @keyframes hero-content-parallax {
+      from {
+        transform: translate3d(0, 0, 0);
+        opacity: 1;
+      }
+      to {
+        transform: translate3d(0, -44px, 0);
+        opacity: 0.35;
+      }
+    }
+
+    @keyframes band-bg-parallax {
+      from {
+        transform: translate3d(0, -68px, 0) scale(1.18);
+      }
+      to {
+        transform: translate3d(0, 68px, 0) scale(1.18);
+      }
+    }
+
+    @keyframes band-card-parallax {
+      from {
+        transform: translate3d(0, 32px, 0);
+      }
+      to {
+        transform: translate3d(0, -28px, 0);
+      }
+    }
+
+    .parallax-hero__bg {
+      animation: hero-bg-parallax linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 760px;
+    }
+
+    .parallax-hero__ridge {
+      animation: hero-ridge-parallax linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 760px;
+    }
+
+    .parallax-hero__content {
+      animation: hero-content-parallax linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 760px;
+    }
+
+    .parallax-band {
+      view-timeline: --band-parallax block;
+    }
+
+    .parallax-band__bg {
+      animation: band-bg-parallax linear both;
+      animation-timeline: --band-parallax;
+      animation-range: entry 0% exit 100%;
+    }
+
+    .parallax-band__card {
+      animation: band-card-parallax linear both;
+      animation-timeline: --band-parallax;
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+
 .hero {
   padding-block: clamp(2.25rem, 4.5vw, 4rem) clamp(2.5rem, 5vw, 4rem);
 }
