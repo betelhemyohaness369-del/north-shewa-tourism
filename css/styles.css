@@ -1500,6 +1500,7 @@ tbody tr:last-child td {
 
 @container (width < 600px) {
   .table-wrapper--responsive table,
+  .table-wrapper--responsive caption,
   .table-wrapper--responsive thead,
   .table-wrapper--responsive tbody,
   .table-wrapper--responsive tr,
@@ -1547,9 +1548,9 @@ tbody tr:last-child td {
   gap: var(--space-xl);
 }
 
-@media (min-width: 58rem) {
+@media (min-width: 62rem) {
   .planner-layout {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
     align-items: start;
   }
 }
@@ -1567,6 +1568,7 @@ tbody tr:last-child td {
   flex-direction: column;
   align-items: stretch;
   gap: 0.35rem;
+  min-inline-size: 0;
   margin-block-end: var(--space-lg);
 }
 
@@ -1855,4 +1857,529 @@ code {
   border-block-start: 1px solid rgb(255 255 255 / 0.14);
   font-size: 0.875rem;
   color: #b8c7be;
+}
+
+/* 15. Modernized Plan-Visit Controls, Choice Cards, Select & Sub-Hero
+   -------------------------------------------------------------------------- */
+.scroll-progress {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 90;
+  block-size: 3px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes page-scroll-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress {
+      animation: page-scroll-progress auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+.subhero-parallax {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-block-size: 22rem;
+  padding-block: clamp(3rem, 6vw, 4.75rem);
+  overflow: clip;
+  background-color: #14241c;
+  color: var(--color-text-inverse);
+}
+
+.subhero-parallax__bg {
+  position: absolute;
+  inset-inline: 0;
+  inset-block: -15%;
+  inline-size: 100%;
+  block-size: 130%;
+  object-fit: cover;
+  transform: scale(1.06);
+  will-change: transform;
+}
+
+.subhero-parallax__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(105deg, rgb(12 24 18 / 0.9) 0%, rgb(14 27 21 / 0.72) 55%, rgb(16 30 23 / 0.48) 100%);
+  pointer-events: none;
+}
+
+.subhero-parallax__inner {
+  position: relative;
+  z-index: 2;
+}
+
+.subhero-parallax__inner h1 {
+  color: var(--color-text-inverse);
+}
+
+.subhero-parallax__inner .hero-lead {
+  color: #e4eae6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes subhero-bg-drift {
+      from {
+        transform: translate3d(0, 0, 0) scale(1.06);
+      }
+      to {
+        transform: translate3d(0, 75px, 0) scale(1.02);
+      }
+    }
+
+    .subhero-parallax__bg {
+      animation: subhero-bg-drift linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 520px;
+    }
+  }
+}
+
+.quick-jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-block-start: var(--space-lg);
+}
+
+.jump-pill {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding: 0.45rem 1.05rem;
+  border-radius: var(--radius-pill);
+  background-color: rgb(255 255 255 / 0.14);
+  border: 1px solid rgb(255 255 255 / 0.28);
+  backdrop-filter: blur(10px);
+  color: var(--color-text-inverse);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s var(--ease-out-expo);
+}
+
+.jump-pill:hover {
+  background-color: rgb(255 255 255 / 0.24);
+  color: var(--color-text-inverse);
+  transform: translateY(-2px);
+}
+
+/* Seasonal Grid & Metrics */
+.season-grid {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+@media (min-width: 52rem) {
+  .season-grid {
+    grid-template-columns: 1.25fr 1fr;
+    align-items: start;
+  }
+}
+
+.season-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 0.75rem;
+  margin: var(--space-md) 0 0;
+}
+
+.season-metric {
+  padding: 0.85rem 1rem;
+  background-color: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.season-metric dt {
+  color: var(--color-text-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.season-metric dd {
+  margin: 0.2rem 0 0;
+  color: var(--color-primary);
+  font-weight: 700;
+  font-size: 0.96rem;
+}
+
+.season-checklist {
+  margin: 0;
+  padding: 1.25rem 1.35rem 1.25rem 2.25rem;
+  background-color: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.season-checklist li + li {
+  margin-block-start: 0.65rem;
+}
+
+/* Table Chips & Estimator Action Button */
+.metric-chip,
+.stay-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.metric-chip {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.stay-pill {
+  background-color: var(--color-bg-subtle);
+  color: var(--color-text-primary);
+}
+
+.table-action-btn {
+  min-block-size: 36px;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  color: var(--color-primary);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-out-expo);
+}
+
+.table-action-btn:hover {
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  transform: translateY(-1px);
+}
+
+/* Panel Header, Paired Fields & Numeric Stepper */
+.panel-header {
+  margin-block-end: var(--space-lg);
+  padding-block-end: var(--space-md);
+  border-block-end: 1px solid var(--color-border);
+}
+
+.panel-header p:last-child {
+  margin-block-end: 0;
+}
+
+.field-row {
+  display: grid;
+  gap: var(--space-md);
+}
+
+@media (min-width: 36rem) {
+  .field-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.stepper {
+  display: flex;
+  align-items: stretch;
+  gap: 0.35rem;
+}
+
+.stepper input[type="number"] {
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.stepper-btn {
+  flex: none;
+  min-inline-size: 48px;
+  min-block-size: 48px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 0.85rem;
+  background-color: var(--color-bg-elevated);
+  color: var(--color-text-primary);
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.stepper-btn:hover {
+  background-color: var(--color-primary-soft);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.stepper-btn:active {
+  transform: scale(0.95);
+}
+
+/* Choice Cards (stable sizing: color/shadow only on selection) */
+.choice-fieldset {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.choice-fieldset legend {
+  margin-block-end: 0.65rem;
+}
+
+.choice-grid {
+  display: grid;
+  gap: 0.65rem;
+}
+
+@media (min-width: 36rem) {
+  .choice-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .choice-grid--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.choice-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  min-block-size: 48px;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-elevated);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.choice-card:hover {
+  border-color: var(--color-primary);
+  background-color: var(--color-bg-surface);
+}
+
+.choice-card:has(> :checked) {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-soft);
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+.choice-card > input {
+  margin-block-start: 0.18rem;
+}
+
+.choice-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.choice-card__title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  line-height: 1.3;
+}
+
+.choice-card__meta {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--color-text-muted);
+  line-height: 1.35;
+}
+
+.choice-card--guide {
+  margin-block-start: 0.7rem;
+}
+
+.button--full {
+  inline-size: 100%;
+}
+
+/* Branded Select Styling (progressive enhancement) */
+@supports (appearance: base-select) {
+  .brand-select,
+  .brand-select::picker(select) {
+    appearance: base-select;
+  }
+
+  .brand-select {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-inline-size: 0;
+    cursor: pointer;
+  }
+
+  .brand-select::picker-icon {
+    color: var(--color-primary);
+    transition: rotate 0.2s ease;
+  }
+
+  .brand-select:open::picker-icon {
+    rotate: 180deg;
+  }
+
+  .brand-select::picker(select) {
+    margin-block-start: 0.35rem;
+    padding: 0.45rem;
+    max-inline-size: 90dvw;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    background-color: var(--color-bg-surface);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .brand-select option {
+    padding: 0.55rem 0.75rem;
+    border-radius: var(--radius-sm);
+    color: var(--color-text-primary);
+    cursor: pointer;
+  }
+
+  .brand-select option:hover {
+    background-color: var(--color-primary-soft);
+  }
+
+  .brand-select option::checkmark {
+    color: var(--color-primary);
+  }
+}
+
+/* Elevated Dark Financial Summary Card */
+.budget-summary--dark {
+  background-color: #14241c;
+  color: var(--color-text-inverse);
+  border-color: rgb(255 255 255 / 0.14);
+  box-shadow: var(--shadow-md);
+}
+
+.budget-summary__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.budget-summary__kicker {
+  display: block;
+  color: #b8cabf;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.budget-summary--dark .budget-total {
+  color: #ffffff;
+  font-size: clamp(1.55rem, 1.35rem + 0.8vw, 1.95rem);
+  margin-block: 0.15rem 0;
+}
+
+.budget-per-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-pill);
+  background-color: rgb(255 255 255 / 0.12);
+  color: #f4ccb9;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.budget-summary--dark .budget-bar {
+  background-color: rgb(255 255 255 / 0.14);
+}
+
+.budget-summary--dark .budget-bar-segment--transport {
+  background-color: #69b892;
+}
+
+.budget-summary--dark .budget-bar-segment--entry {
+  background-color: #e48e68;
+}
+
+.budget-summary--dark .budget-bar-segment--meals {
+  background-color: #e8c374;
+}
+
+.budget-summary--dark .budget-bar-segment--lodging {
+  background-color: #8eb3c9;
+}
+
+.budget-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-block-end: 0.9rem;
+  font-size: 0.8rem;
+  color: #d6e2db;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+}
+
+.legend-dot {
+  display: inline-block;
+  inline-size: 0.55rem;
+  block-size: 0.55rem;
+  border-radius: var(--radius-pill);
+}
+
+.legend-dot--transport { background-color: #69b892; }
+.legend-dot--entry { background-color: #e48e68; }
+.legend-dot--meals { background-color: #e8c374; }
+.legend-dot--lodging { background-color: #8eb3c9; }
+
+.budget-summary--dark .budget-breakdown {
+  color: #e5ece8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jump-pill,
+  .table-action-btn,
+  .stepper-btn,
+  .choice-card,
+  .subhero-parallax__bg {
+    transition: none;
+    animation: none;
+  }
+
+  .jump-pill:hover,
+  .table-action-btn:hover,
+  .stepper-btn:active {
+    transform: none;
+  }
 }
