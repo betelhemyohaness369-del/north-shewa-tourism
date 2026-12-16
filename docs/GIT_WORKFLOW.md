@@ -12,6 +12,7 @@ This repository uses progressive commits across isolated feature branches merged
 | `feature/visit-planner-and-form` | `plan-visit.html` seasonal tabs, responsive table, ETB estimator, and form validation | Yes (`--no-ff`) |
 | `feature/about-and-credits` | `about.html` documentation, Member 1–5 table, citations, and resolved `README.md` conflict | Yes (`--no-ff`) |
 | `docs/testing-and-report` | Final project report, testing evidence checklist, and GitHub setup guide | Yes (`--no-ff`) |
+| `feature/modern-ui-polish` | Modern editorial visual design, Google Fonts, pill geometry, `@starting-style` modal/popover motion, and scroll reveals | Yes (`--no-ff`) |
 
 To inspect the full branch and merge graph locally:
 

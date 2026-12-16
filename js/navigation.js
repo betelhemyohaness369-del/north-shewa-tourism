@@ -1,5 +1,5 @@
 /**
- * Responsive site navigation controller.
+ * Responsive site navigation, header elevation, and progressive reveal controller.
  * Adapts a single semantic <nav> list between a collapsed native popover menu
  * and an inline wide header bar by measuring row overflow without hardcoded breakpoints.
  */
@@ -25,7 +25,6 @@
     const isCurrentlyWide = header.classList.contains("is-wide");
     const currentWidth = header.clientWidth;
 
-    // While collapsed, only remeasure when the header actually grows wider
     if (!forceMeasure && !isCurrentlyWide && currentWidth <= lastCollapsedWidth) {
       return;
     }
@@ -70,13 +69,11 @@
     });
   }
 
-  // Sync aria-expanded when native popover toggles open/closed
   siteMenu.addEventListener("toggle", (event) => {
     const isOpen = event.newState === "open";
     menuButton.setAttribute("aria-expanded", String(isOpen));
   });
 
-  // Fallback toggle for older browsers without native Popover API
   if (!supportsPopover) {
     menuButton.addEventListener("click", () => {
       if (header.classList.contains("is-wide")) return;
@@ -106,4 +103,44 @@
   }
 
   updateNavigationLayout(true);
+
+  // Subtle header elevation once scrolled past the top edge
+  function updateScrollState() {
+    header.classList.toggle("is-scrolled", window.scrollY > 12);
+  }
+  window.addEventListener("scroll", updateScrollState, { passive: true });
+  updateScrollState();
+
+  // Progressive scroll-reveal for below-the-fold sections and cards
+  const revealItems = Array.from(document.querySelectorAll("[data-reveal]"));
+  const reducedMotion =
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (revealItems.length && !reducedMotion && typeof IntersectionObserver === "function") {
+    document.documentElement.classList.add("has-reveal");
+    const viewportHeight = window.innerHeight || 800;
+
+    const revealObserver = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.05, rootMargin: "0px 0px 40px 0px" }
+    );
+
+    revealItems.forEach((item, index) => {
+      const rect = item.getBoundingClientRect();
+      if (rect.top < viewportHeight) {
+        item.classList.add("is-visible");
+      } else {
+        item.style.setProperty("--reveal-delay", `${(index % 4) * 55}ms`);
+        revealObserver.observe(item);
+      }
+    });
+  }
 })();
