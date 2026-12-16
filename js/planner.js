@@ -119,6 +119,7 @@
   const calcGuide = document.getElementById("calc-guide");
   const totalTextEl = document.getElementById("budget-total-text");
   const perPersonEl = document.getElementById("budget-per-person");
+  const budgetBarEl = document.getElementById("budget-bar");
   const breakdownListEl = document.getElementById("budget-breakdown-list");
 
   function formatEtb(amount) {
@@ -160,6 +161,13 @@
 
     totalTextEl.textContent = `Estimated Total: ${formatEtb(totalCost)}`;
     perPersonEl.textContent = `Approximate share: ${formatEtb(perPerson)} per person (${travelers} ${travelers === 1 ? "traveler" : "travelers"})`;
+
+    if (budgetBarEl && totalCost > 0) {
+      budgetBarEl.style.setProperty("--w-transport", String(Math.round((transportCost / totalCost) * 100)));
+      budgetBarEl.style.setProperty("--w-entry", String(Math.round((entryAndGuideCost / totalCost) * 100)));
+      budgetBarEl.style.setProperty("--w-meals", String(Math.round((mealCost / totalCost) * 100)));
+      budgetBarEl.style.setProperty("--w-lodging", String(Math.round((lodgingCost / totalCost) * 100)));
+    }
 
     breakdownListEl.innerHTML = "";
     const lines = [
