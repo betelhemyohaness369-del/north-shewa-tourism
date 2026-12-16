@@ -52,17 +52,17 @@ The site consists of four connected HTML5 pages sharing a consistent header, nav
 - **Accessible Form Markup:** Every control on `plan-visit.html` and `destinations.html` pairs an explicit `<label for="...">` with matching `id` and `name` attributes, places format hints above inputs via `aria-describedby`, and groups radio/checkbox choices inside `<fieldset>` and `<legend>`.
 
 ### 4.2 External CSS3 (`css/styles.css`)
-- **Design System and Box Model:** CSS custom properties in `:root` define the earthy highland color palette (`#f6f4ef` limestone ground, `#1f4a38` cedar green, `#8f4222` terracotta accent, `#1b201d` charcoal ink), spacing scale, and `box-sizing: border-box` across all elements.
-- **Typography and Readability:** Combines system sans-serif body typography with Georgia serif display headings, fluid `clamp()` sizing, unitless `line-height: 1.6`, `65ch` prose line limits, `text-wrap: balance` on headings, and high-contrast `:focus-visible` outlines (`3px solid #8f4222`).
-- **Responsive Layout:** Uses Flexbox for header alignment, button groups, and card footers; CSS Grid (`repeat(auto-fill, minmax(18rem, 1fr))` and two-column hero/planner layouts); `@container` queries on `.feature-card` and `.table-wrapper--responsive` (stacking table cells into labeled mobile cards below `600px`); and Popover/Anchor positioning styles for the mobile navigation menu.
+- **Design System and Box Model:** CSS custom properties in `:root` define the warm limestone ground (`#f7f5f0`), crisp white card surfaces, cedar green (`#1c4a37`), terracotta accent (`#9a4725`), pill geometry (`9999px`) on buttons/chips/tabs, soft `1rem`–`1.75rem` radii on cards/modals, layered warm shadows, and `box-sizing: border-box`.
+- **Typography and Readability:** Pairs Google Fonts (`Newsreader` serif display and `Plus Jakarta Sans` UI body, with `Georgia` and `Segoe UI` offline fallbacks), fluid `clamp()` sizing, unitless `line-height: 1.65`, `65ch` prose line limits, tabular figures on cost breakdowns, and high-contrast `:focus-visible` outlines.
+- **Responsive Layout & Smooth Motion:** Combines a frosted translucent sticky header (`::before` `backdrop-filter`), CSS Grid, `@container` queries on `.feature-card` and `.table-wrapper--responsive`, `@starting-style` + `transition-behavior: allow-discrete` entry/exit animations for popovers and `<dialog>`, smooth card hover image scaling (`overflow: clip`), and `prefers-reduced-motion` safeguards.
 - **Post-Interaction Validation Styling:** Styles invalid fields with `:is(:user-invalid, .user-invalid-fallback)` and adjacent `.error-msg` blocks so required fields are never flagged red before user interaction.
 
 ### 4.3 Vanilla JavaScript (`js/navigation.js`, `js/destinations.js`, `js/planner.js`)
-1. **Adaptive Navigation (`js/navigation.js`):** Uses a `ResizeObserver` on `.site-header` and `#site-menu` to measure `inner.scrollWidth <= inner.clientWidth`, toggling `.is-wide` and switching `#site-menu` between a native `popover="auto"` mobile menu and an inline desktop navigation bar while keeping `aria-expanded` synchronized.
+1. **Adaptive Navigation & Scroll Reveal (`js/navigation.js`):** Uses a `ResizeObserver` on `.site-header` and `#site-menu` to toggle `.is-wide` vs. mobile `popover="auto"`, toggles `.is-scrolled` header elevation on scroll, and reveals below-the-fold `[data-reveal]` blocks smoothly via `IntersectionObserver`.
 2. **Destination Filtering & Field Notes Dialog (`js/destinations.js`):** Filters cards in real time by search text, category button (`aria-pressed`), and duration dropdown; updates a polite `aria-live` count; manages the empty-state reset button; and populates/opens the native `<dialog>` (`showModal()`) with a `plan-visit.html?site=...` deep link.
 3. **Seasonal Tabs, Trip Cost Calculator & Accessible Form Validation (`js/planner.js`):**
    - Implements WAI-ARIA `tablist`/`tab`/`tabpanel` switching with `ArrowLeft`, `ArrowRight`, `Home`, `End`, and `beforematch` support.
-   - Reads URL query parameters (`?site=...`), calculates total and per-person ETB breakdowns across transport mode, travelers, duration, and local guide selection, and updates `#budget-output`.
+   - Reads URL query parameters (`?site=...`), calculates total and per-person ETB breakdowns across transport mode, travelers, duration, and local guide selection, and updates `#budget-output` plus proportional `#budget-bar` segments.
    - Validates `#inquiry-form` fields (name length, email format, 10-digit Ethiopian phone format, non-past local date, and required destination), links error descriptions dynamically via `aria-describedby` and `aria-invalid`, announces errors after blur through a single polite live region, moves focus to the first invalid control on failed submission, and displays a confirmation reference on valid submission.
 
 ---
@@ -70,4 +70,5 @@ The site consists of four connected HTML5 pages sharing a consistent header, nav
 ## 5. Sources and Citations
 
 - **Photography Assets (`images/*.jpg`):** Custom documentary-style regional visuals generated for this academic project using Nano Banana AI image generation and sized/compressed locally with Python Pillow. No third-party stock images, templates, or external CSS/JS libraries were copied.
+- **Web Typography:** *Newsreader* and *Plus Jakarta Sans* loaded via Google Fonts (`display=swap`) with system-UI and Georgia offline fallbacks.
 - **Regional Reference Information:** Locations, approximate distances from Debre Birhan, elevations, and seasonal climate patterns reflect general geographical knowledge of North Shewa Zone (Debre Birhan, Ankober, Menz Guassa, and Wof Washa).
