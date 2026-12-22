@@ -11,12 +11,12 @@
 
 - **Project Title:** North Shewa Visitor and Heritage Guide
 - **Project Folder:** `north-shewa-tourism`
-- **Group Members (Replace Placeholders Before Final Submission):**
-  - Member 1 (Site Shell, CSS Architecture, Navigation & Home Page)
-  - Member 2 (Destinations Directory, Live Search/Filter & Field-Notes Dialog)
-  - Member 3 (Visit Planner, Seasonal Tabs, Route Table, ETB Budget Calculator & Form Validation)
-  - Member 4 (About & Documentation Page, Media Optimization & Source Citations)
-  - Member 5 (Testing, Quality Verification, Git Workflow & Project Report)
+- **Group Members **
+  - Betelhem Yohaness (Site Shell, CSS Architecture, Navigation & Home Page)
+  - Meklit Yigezu (Destinations Directory, Live Search/Filter & Field-Notes Dialog)
+  - Tsinat Solomon (Visit Planner, Seasonal Tabs, Route Table, ETB Budget Calculator & Form Validation)
+  - Hamere Birhanu (About & Documentation Page, Media Optimization & Source Citations)
+  - Aster Hailegiorgis (Testing, Quality Verification, Git Workflow & Project Report)
 
 ---
 

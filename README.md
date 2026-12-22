@@ -7,7 +7,15 @@ Course mini-project for **Internet and Web Programming I**, Department of Inform
 - **Project Title:** North Shewa Visitor and Heritage Guide
 - **Course:** Internet and Web Programming I
 - **Instructor:** Abay. S
-- **Group Size:** 5 (Member 1 to Member 5)
+- **Group Size:** 5s
+
+## Group Members
+
+1. Betelhem Yohaness - 1700431
+2. Meklit yigezu -1700865
+3. Tsinat solomon-1701128
+4. Hamere Birhanu-1701234
+5. Aster Hailegiorgis-1700386
 - **Technologies:** Semantic HTML5, External CSS3, Vanilla JavaScript (ES6+)
 
 ## Implemented Site Structure
