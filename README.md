@@ -40,3 +40,6 @@ python -m http.server 8000
 ```
 
 Then visit `http://localhost:8000`.
+## Project Objective
+
+The objective of this project is to promote tourism in North Shewa by providing information about tourist destinations, cultural heritage, and travel planning.
